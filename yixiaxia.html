@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="譯下下 JAPAN — lwbro studio" data-zh-hant="譯下下 JAPAN 離線即時翻譯 — lwbro studio">譯下下 JAPAN 離線即時翻譯 — lwbro studio</title>
+<meta name="description" data-en="譯下下 is a lightweight real-time translator series made for travel: offline, on-device, and fast enough to keep up with conversation. Japanese first, with Vietnamese, English, and Korean to follow." data-zh-hant="譯下下是為旅行而做的輕量即時翻譯系列：離線、本機運算，快到跟得上對話。中日第一款，中越、中英、中韓陸續推出。" content="譯下下是為旅行而做的輕量即時翻譯系列：離線、本機運算，快到跟得上對話。中日第一款，中越、中英、中韓陸續推出。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F5'/%3E%3Ccircle cx='20' cy='32' r='7' fill='%237FB08A'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23C0563F'/%3E%3Ccircle cx='44' cy='32' r='7' fill='%23B3A08B'/%3E%3C/svg%3E">
+<style>
+/* ================= v3 design tokens (shared across all pages) ================= */
+:root{
+  --paper:#FAF8F5;
+  --card:#EFECE6;
+  --ink:#1C1B19;
+  --muted:#5C5852;
+  --accent:#2D4A3E;
+  --white:#FDFCF9;
+  --line:#DED8CE;
+  --tint-ziwei:#E7EEE3;
+  --tint-glyco:#F3E6DE;
+  --tint-western:#EFE7D8;
+  --tint-yixiaxia:#F7E4E8;
+  --ziwei-deep:#35704F;
+  --coral-deep:#A84A38;
+  --sand-deep:#6F6250;
+  --yixiaxia-deep:#A03D57;
+  --focus:#2D4A3E;
+  --shadow:0 24px 60px rgba(28,27,25,.09);
+  --phone-shadow:0 36px 70px rgba(28,27,25,.16),0 3px 10px rgba(28,27,25,.10),inset 0 0 0 1px rgba(255,255,255,.14);
+  --max:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --page-tint:var(--tint-yixiaxia);
+  --page-deep:var(--yixiaxia-deep);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  min-height:100dvh;color:var(--ink);background:var(--paper);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI","PingFang TC","PingFang SC","Microsoft JhengHei","Microsoft YaHei",sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+html[lang="zh-Hant"] body{line-height:1.72}
+html[lang="zh-Hant"] .prose p + p{margin-top:20px}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 88% 4%, rgba(247,228,232,.9) 0, transparent 26rem),
+    radial-gradient(circle at 0% 46%, rgba(247,228,232,.5) 0, transparent 24rem);
+}
+::selection{background:var(--tint-yixiaxia);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+p,li,dd,a,h1,h2,h3{overflow-wrap:break-word}
+a,button{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+.site-header,.site-footer,main{position:relative;z-index:1}
+/* ================= sticky header — 64px, blurred warm white ================= */
+.site-header{
+  position:sticky;top:0;z-index:20;height:64px;display:flex;align-items:center;
+  background:rgba(250,248,245,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(28,27,25,.07);
+}
+.header-inner{width:min(var(--max),100%);height:64px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:700;letter-spacing:.055em;white-space:nowrap;border-radius:10px;padding:6px 2px;transition:color .2s var(--ease)}
+.brand:hover{color:var(--accent)}
+.header-right{display:flex;align-items:center;gap:4px}
+.site-nav{display:flex;align-items:center;gap:2px}
+.site-nav > a,.nav-apps > button{
+  min-height:44px;display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:10px;
+  color:var(--muted);font-size:14px;font-weight:700;transition:color .2s var(--ease),background-color .2s var(--ease);
+}
+.site-nav > a:hover,.nav-apps > button:hover{color:var(--ink);background:rgba(28,27,25,.05)}
+.nav-apps{position:relative}
+.nav-apps .chev{width:10px;height:10px;transition:transform .2s var(--ease)}
+.nav-apps > button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.apps-menu{
+  position:absolute;top:calc(100% + 8px);right:0;min-width:264px;display:none;gap:2px;padding:6px;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(28,27,25,.13);
+}
+.apps-menu.open{display:grid}
+.apps-menu a{display:grid;gap:2px;padding:11px 12px;border-radius:11px;transition:background-color .16s var(--ease)}
+.apps-menu a:hover{background:var(--card)}
+.apps-menu .m-name{font-weight:750;font-size:14.5px;letter-spacing:-.01em}
+.apps-menu .m-status{font-size:12px;color:var(--muted);font-weight:600}
+.lang-switch{display:inline-flex;align-items:center;gap:1px;margin-left:8px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--white)}
+.lang-switch button{
+  min-height:36px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 11px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em;
+  color:var(--muted);transition:background-color .2s var(--ease),color .2s var(--ease);
+}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+/* ================= shared ================= */
+.page-hero,.section,.detail-section,.footer-inner{width:min(var(--max),100%);margin:0 auto;padding-left:20px;padding-right:20px}
+.kicker,.section-label{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+}
+.status{min-height:30px;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1.2;font-weight:800;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.available{background:var(--tint-ziwei);color:var(--ziwei-deep)}
+.status.coming{background:var(--white);color:var(--yixiaxia-deep);border:1px solid rgba(160,61,87,.36)}
+.status.planned{background:var(--card);color:var(--muted)}
+/* ================= phone frame ================= */
+.phone{position:relative;aspect-ratio:1290/2796;background:linear-gradient(160deg,#45484e,#141518);border-radius:12% / 5.6%;padding:2.4%;box-shadow:var(--phone-shadow)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:9.4% / 4.4%;overflow:hidden;background:var(--white)}
+.phone .screen img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .island{position:absolute;z-index:3;top:3.3%;left:50%;transform:translateX(-50%);width:27%;height:2.55%;background:#0c0d0f;border-radius:999px;pointer-events:none}
+/* ================= app icon marks ================= */
+.app-icon{width:56px;height:56px;border-radius:15px;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(28,27,25,.08);overflow:hidden}
+.app-icon svg{display:block}
+.app-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.app-icon.ziwei{background:var(--tint-ziwei)}
+.app-icon.yixiaxia{background:var(--tint-yixiaxia)}
+/* ================= 1) page hero + status CTA ================= */
+.page-hero{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(44px,6vw,72px);display:grid;gap:36px}
+.title-stack{display:grid;gap:18px;justify-items:start}
+.page-title{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-.045em;font-weight:650;text-wrap:balance}
+html[lang="zh-Hant"] .page-title{letter-spacing:-.01em;line-height:1.06}
+.page-lede{max-width:30ch;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
+html[lang="zh-Hant"] .page-lede{line-height:1.6}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.status-note{
+  display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:12px 18px;
+  border-radius:15px;background:var(--card);color:var(--muted);font-weight:700;font-size:.98rem;line-height:1.35;
+}
+.status-note::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:var(--yixiaxia-deep)}
+.ph-visual{display:flex;justify-content:center;align-items:flex-end}
+.ph-visual .phone{width:min(66vw,290px)}
+.hero-facts{border-top:1px solid var(--ink);padding-top:22px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.fact{display:grid;gap:4px}
+.fact dt{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.fact dd{font-weight:750;line-height:1.35}
+/* ================= detail sections ================= */
+.detail-section{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.section-body{max-width:980px;min-width:0}
+.section-body > h2{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:820;margin-bottom:18px;text-wrap:balance}
+html[lang="zh-Hant"] .section-body > h2{letter-spacing:0;line-height:1.22}
+.section-body > p{color:var(--muted);font-size:1.03rem;max-width:62ch}
+.section-body > p + p{margin-top:14px}
+/* ================= 2) the craft ================= */
+.craft-list{display:grid;gap:clamp(36px,5vw,64px);margin-top:34px}
+.craft-item{display:grid;gap:22px;align-items:center}
+.craft-visual{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--white);box-shadow:0 14px 34px rgba(28,27,25,.08)}
+.craft-visual .cv-img{aspect-ratio:4/3.2;overflow:hidden}
+.craft-visual .cv-img img{width:100%;height:100%;object-fit:cover;display:block}
+.craft-visual figcaption{
+  padding:10px 14px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-top:1px solid var(--line);
+}
+.craft-copy{display:grid;gap:10px;align-content:start}
+.craft-copy .step{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--page-deep)}
+.craft-copy h3{font-size:clamp(1.3rem,2.2vw,1.7rem);letter-spacing:-.02em;font-weight:800;line-height:1.2}
+html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
+.craft-copy p{color:var(--muted);max-width:46ch}
+@media (min-width:860px){
+  .craft-item{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+  .craft-item:nth-child(even) .craft-visual{order:2}
+}
+/* ================= features ================= */
+.feature-list{list-style:none;display:grid;gap:0;margin-top:24px}
+.feature-list li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-top:1px solid var(--line);font-weight:700;line-height:1.45}
+.feature-list li::before{content:"";flex:0 0 auto;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--page-deep)}
+@media (min-width:760px){.feature-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}
+/* ================= series ================= */
+.series-grid{display:grid;gap:16px;margin-top:30px}
+.series-card{
+  display:grid;gap:10px;align-content:start;padding:24px;border-radius:22px;
+  border:1px solid var(--line);background:var(--white);
+}
+.series-card.first{background:var(--tint-yixiaxia);border-color:transparent}
+.series-card .pair{
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--page-deep);
+}
+.series-card h3{font-size:1.35rem;letter-spacing:-.015em;font-weight:820;line-height:1.2}
+html[lang="zh-Hant"] .series-card h3{letter-spacing:0}
+.series-card p{color:var(--muted);font-size:.96rem}
+.series-card .status{justify-self:start}
+@media (min-width:760px){.series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.series-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ================= 3-step flow ================= */
+.flow{list-style:none;display:grid;gap:26px;margin-top:26px}
+.flow-step{position:relative;display:grid;gap:8px;padding:24px;border:1px solid var(--line);border-radius:22px;background:var(--white)}
+.flow-num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--page-deep)}
+.flow-step h3{font-size:1.22rem;letter-spacing:-.015em;font-weight:800}
+.flow-step p{font-size:.95rem;color:var(--muted)}
+@media (min-width:760px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+  .flow-step:not(:last-child)::after{content:"";position:absolute;top:50%;right:-24px;width:12px;height:12px;border-top:2.5px solid var(--page-deep);border-right:2.5px solid var(--page-deep);transform:translateY(-50%) rotate(45deg)}
+}
+@media (max-width:759px){
+  .flow-step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-20px;width:12px;height:12px;border-bottom:2.5px solid var(--page-deep);border-right:2.5px solid var(--page-deep);transform:translateX(-50%) rotate(45deg)}
+}
+/* ================= privacy quote ================= */
+.privacy-quote{color:var(--ink)!important;font-weight:700;font-size:1.15rem;line-height:1.6;max-width:30ch}
+/* ================= availability ================= */
+.download-panel{display:grid;gap:14px;padding:clamp(24px,4vw,36px);border:1px solid rgba(160,61,87,.28);border-radius:26px;background:var(--white)}
+.download-panel h2{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.02em;font-weight:820}
+.download-panel strong{font-size:1.15rem;letter-spacing:-.01em;color:var(--yixiaxia-deep)}
+.download-panel p{color:var(--muted);max-width:56ch}
+/* ================= 4) next app ================= */
+.next-card{
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  padding:clamp(26px,4vw,44px);border-radius:26px;border:1px solid transparent;
+  transition:border-color .3s var(--ease),transform .3s var(--ease);
+}
+.next-card:hover{border-color:rgba(45,74,62,.35);transform:translateY(-3px)}
+.next-card.ziwei{background:var(--tint-ziwei)}
+.next-copy{display:grid;gap:6px;flex:1 1 240px}
+.next-copy .kicker{color:var(--muted)}
+.next-copy h3{font-size:clamp(1.5rem,2.8vw,2.1rem);letter-spacing:-.025em;font-weight:830;line-height:1.1}
+.next-copy p{color:var(--muted);max-width:44ch}
+.next-arrow{
+  flex:0 0 auto;width:58px;height:58px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(28,27,25,.3);font-size:22px;font-weight:700;
+  transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.next-card:hover .next-arrow{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+/* ================= footer ================= */
+.site-footer{margin-top:24px;border-top:1px solid var(--line);background:rgba(239,236,230,.55)}
+.footer-inner{padding-top:42px;padding-bottom:30px;display:grid;gap:26px}
+.footer-brand{font-size:1.05rem;font-weight:750;letter-spacing:.05em}
+.footer-tag{margin-top:6px;color:var(--muted);font-size:.95rem}
+.footer-nav{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.footer-nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:.95rem;font-weight:700;transition:color .16s var(--ease)}
+.footer-nav a:hover{color:var(--ink)}
+.copyright{color:var(--muted);font-size:.88rem}
+@media (min-width:760px){.footer-inner{grid-template-columns:1fr auto;align-items:start}.copyright{grid-column:1/-1}}
+@media (min-width:900px){
+  .page-hero{grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-items:center}
+  .hero-facts{grid-column:1/-1}
+  .detail-section{grid-template-columns:200px minmax(0,1fr);gap:56px}
+}
+@media (max-width:600px){
+  .site-nav > a{display:none} /* mobile: brand + Apps dropdown + lang switch only */
+  .nav-apps{position:static}
+  .apps-menu{position:absolute;left:16px;right:16px;top:calc(100% + 8px);min-width:0}
+  .site-header{position:sticky}
+}
+@media (max-width:520px){
+  .header-inner{padding:0 14px}
+  .brand{font-size:15px}
+  .site-nav > a,.nav-apps > button{padding:8px 8px;font-size:13px}
+  .page-hero,.section,.detail-section,.footer-inner{padding-left:16px;padding-right:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="lwbro studio home">lwbro studio</a>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-apps">
+          <button type="button" aria-expanded="false" aria-controls="apps-menu" data-nav-apps>
+            <span data-en="Apps" data-zh-hant="Apps">Apps</span>
+            <svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="apps-menu" id="apps-menu" role="menu">
+            <a href="ziwei.html" role="menuitem">
+              <span class="m-name">Ziwei Bazi Trend</span>
+              <span class="m-status" data-en="Available · Free" data-zh-hant="已上架 · 免費">已上架 · 免費</span>
+            </a>
+            <a href="glyco.html" role="menuitem">
+              <span class="m-name">Glyco Navigator</span>
+              <span class="m-status" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+            </a>
+            <a href="western.html" role="menuitem">
+              <span class="m-name">Apsis</span>
+              <span class="m-status" data-en="Available · Free" data-zh-hant="已上架 · 免費">Available · Free</span>
+            </a>
+            <a href="yixiaxia.html" role="menuitem">
+              <span class="m-name">譯下下 JAPAN</span>
+              <span class="m-status" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+            </a>
+          </div>
+        </div>
+        <a href="index.html#studio" data-en="Studio" data-zh-hant="工作室">工作室</a>
+        <a href="#contact" data-en="Contact" data-zh-hant="聯絡">聯絡</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language 語言">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="zh-Hant" aria-pressed="true">繁中</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <!-- ============ 1) Header overview + status ============ -->
+  <section class="page-hero" aria-labelledby="app-title">
+    <div>
+      <div class="title-stack">
+        <span class="status coming" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+        <h1 class="page-title" id="app-title">譯下下 JAPAN</h1>
+        <p class="page-lede" data-en="An offline real-time translator for travel — speak, and the translation is ready before the moment passes." data-zh-hant="離線也能即時翻譯的旅行小幫手，說完就譯好，快到跟得上對話。">離線也能即時翻譯的旅行小幫手，說完就譯好，快到跟得上對話。</p>
+        <div class="cta-row">
+          <span class="status-note" data-en="Not on the App Store yet — the link will be added here after release." data-zh-hant="尚未上架 — App Store 連結將於上架後提供。">尚未上架 — App Store 連結將於上架後提供。</span>
+        </div>
+      </div>
+    </div>
+    <div class="ph-visual">
+      <div class="phone">
+        <span class="island"></span>
+        <div class="screen"><img src="assets/yixiaxia/01-conversation.jpg" alt="譯下下 JAPAN — 對話翻譯畫面" data-alt-en="譯下下 JAPAN — conversation translation screen" data-alt-zh-hant="譯下下 JAPAN — 對話翻譯畫面"></div>
+      </div>
+    </div>
+    <dl class="hero-facts" aria-label="App facts">
+      <div class="fact"><dt data-en="Status" data-zh-hant="狀態">狀態</dt><dd data-en="Coming Soon — in review" data-zh-hant="審核中">審核中</dd></div>
+      <div class="fact"><dt data-en="Series" data-zh-hant="系列">系列</dt><dd data-en="Japanese · Vietnamese · English · Korean" data-zh-hant="中日・中越・中英・中韓">中日・中越・中英・中韓</dd></div>
+      <div class="fact"><dt data-en="Offline" data-zh-hant="離線">離線</dt><dd data-en="On-device real-time translation" data-zh-hant="本機即時翻譯">本機即時翻譯</dd></div>
+      <div class="fact"><dt data-en="Price" data-zh-hant="價格">價格</dt><dd data-en="Free" data-zh-hant="免費">免費</dd></div>
+    </dl>
+  </section>
+
+  <!-- ============ 2) The craft ============ -->
+  <section class="detail-section" aria-labelledby="craft-title">
+    <div class="section-side"><p class="section-label" data-en="The craft" data-zh-hant="設計巧思">設計巧思</p></div>
+    <div class="section-body prose">
+      <h2 id="craft-title" data-en="Why it feels different" data-zh-hant="為什麼用起來不一樣">為什麼用起來不一樣</h2>
+      <p data-en="譯下下 is a real-time translator series made for travel. The first release, 譯下下 JAPAN, focuses on Chinese–Japanese conversation: no network needed, everything computed on your device, from speaking to translation in tens of milliseconds. One big microphone button — pick it up and talk." data-zh-hant="譯下下是為旅行而做的即時翻譯系列。第一款譯下下 JAPAN 專注中日對話：不用網路、全部在本機運算，開口到譯文只要幾十毫秒。介面只有一個大麥克風，拿起來就能說。">譯下下是為旅行而做的即時翻譯系列。第一款譯下下 JAPAN 專注中日對話：不用網路、全部在本機運算，開口到譯文只要幾十毫秒。介面只有一個大麥克風，拿起來就能說。</p>
+
+      <div class="craft-list">
+        <div class="craft-item">
+          <figure class="craft-visual">
+            <div class="cv-img"><img src="assets/yixiaxia/01-conversation.jpg" style="object-position:50% 0%" alt="譯下下 JAPAN — 本機可用標籤" data-alt-en="譯下下 JAPAN — on-device badge" data-alt-zh-hant="譯下下 JAPAN — 本機可用標籤" loading="lazy"></div>
+            <figcaption data-en="01 — ON-DEVICE" data-zh-hant="01 — 本機可用">01 — 本機可用</figcaption>
+          </figure>
+          <div class="craft-copy">
+            <span class="step" data-en="DETAIL 01" data-zh-hant="細節 01">細節 01</span>
+            <h3 data-en="Works without a network" data-zh-hant="沒有網路也可以">沒有網路也可以</h3>
+            <p data-en="On a plane, in the subway, at a small shop in the mountains — it translates however weak the signal. Translation happens on your device, and every line carries an offline badge. That is not a fallback mode; it is simply how it works." data-zh-hant="飛機上、地鐵裡、山區小店，訊號再差都能譯。翻譯在本機完成，每一筆都標著「離線」徽章——不是備援模式，而是預設就是這樣。">飛機上、地鐵裡、山區小店，訊號再差都能譯。翻譯在本機完成，每一筆都標著「離線」徽章——不是備援模式，而是預設就是這樣。</p>
+          </div>
+        </div>
+        <div class="craft-item">
+          <figure class="craft-visual">
+            <div class="cv-img"><img src="assets/yixiaxia/01-conversation.jpg" style="object-position:50% 32%" alt="譯下下 JAPAN — 離線徽章與 81ms 延遲" data-alt-en="譯下下 JAPAN — offline badge with 81ms latency" data-alt-zh-hant="譯下下 JAPAN — 離線徽章與 81ms 延遲" loading="lazy"></div>
+            <figcaption data-en="02 — 81MS OFFLINE" data-zh-hant="02 — 離線 81MS">02 — 離線 81MS</figcaption>
+          </figure>
+          <div class="craft-copy">
+            <span class="step" data-en="DETAIL 02" data-zh-hant="細節 02">細節 02</span>
+            <h3 data-en="Fast enough for conversation" data-zh-hant="快到跟得上對話">快到跟得上對話</h3>
+            <p data-en="Every translation shows its actual latency — measured around 81–96 milliseconds. You finish speaking and the translation and voice arrive almost at the same moment, so the conversation never has to stop and wait for your phone." data-zh-hant="每筆翻譯都顯示實際延遲，實測約 81–96 毫秒。你說完，譯文和語音幾乎同時出現，對話不用停下來等手機。">每筆翻譯都顯示實際延遲，實測約 81–96 毫秒。你說完，譯文和語音幾乎同時出現，對話不用停下來等手機。</p>
+          </div>
+        </div>
+        <div class="craft-item">
+          <figure class="craft-visual">
+            <div class="cv-img"><img src="assets/yixiaxia/01-conversation.jpg" style="object-position:50% 100%" alt="譯下下 JAPAN — 常用句與麥克風" data-alt-en="譯下下 JAPAN — quick phrases and microphone" data-alt-zh-hant="譯下下 JAPAN — 常用句與麥克風" loading="lazy"></div>
+            <figcaption data-en="03 — QUICK PHRASES" data-zh-hant="03 — 常用句">03 — 常用句</figcaption>
+          </figure>
+          <div class="craft-copy">
+            <span class="step" data-en="DETAIL 03" data-zh-hant="細節 03">細節 03</span>
+            <h3 data-en="Lightweight made for travel" data-zh-hant="輕量為旅行而做">輕量為旅行而做</h3>
+            <p data-en="One microphone button, quick phrases you can play with a tap — tax-free? separate bills? — furigana to help you read the Japanese aloud, and adjustable playback speed. No account, no extra tools. Pick it up and use it." data-zh-hant="一個麥克風按鈕、常用句一鍵播出（可以免稅嗎、分開結帳）、假名注音幫你唸出來、語速可調。沒有帳號、沒有多餘功能，拿起來就能用。">一個麥克風按鈕、常用句一鍵播出（可以免稅嗎、分開結帳）、假名注音幫你唸出來、語速可調。沒有帳號、沒有多餘功能，拿起來就能用。</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="feature-list" aria-label="Feature list">
+        <li data-en="Offline real-time translation" data-zh-hant="離線即時翻譯">離線即時翻譯</li>
+        <li data-en="Conversation mode" data-zh-hant="對話模式">對話模式</li>
+        <li data-en="Listen mode" data-zh-hant="聽日文模式">聽日文模式</li>
+        <li data-en="Furigana readings" data-zh-hant="假名注音">假名注音</li>
+        <li data-en="One-tap quick phrases" data-zh-hant="常用句一鍵播出">常用句一鍵播出</li>
+        <li data-en="Adjustable playback speed" data-zh-hant="語速調整">語速調整</li>
+        <li data-en="Automatic language detection" data-zh-hant="自動偵測語言">自動偵測語言</li>
+        <li data-en="History and favorites" data-zh-hant="紀錄收藏">紀錄收藏</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Series ============ -->
+  <section class="detail-section" aria-labelledby="series-title">
+    <div class="section-side"><p class="section-label" data-en="The series" data-zh-hant="系列">系列</p></div>
+    <div class="section-body" style="max-width:none">
+      <h2 id="series-title" data-en="One language one app" data-zh-hant="一種語言一款專用">一種語言一款專用</h2>
+      <p data-en="譯下下 is a series: one language, one dedicated app, one little parrot in a new costume. Each release does a single job — real-time translation for that language, as fast as possible, offline included." data-zh-hant="譯下下是一個系列：一種語言、一款專用 App、一隻換裝的小鸚鵡。每一款都只做一件事——把那個語言的即時翻譯做到最快，離線也能用。">譯下下是一個系列：一種語言、一款專用 App、一隻換裝的小鸚鵡。每一款都只做一件事——把那個語言的即時翻譯做到最快，離線也能用。</p>
+      <div class="series-grid">
+        <article class="series-card first">
+          <span class="pair" data-en="CHINESE ⇄ JAPANESE" data-zh-hant="中日">中日</span>
+          <h3>譯下下 JAPAN</h3>
+          <p data-en="Real-time conversation between Traditional Chinese and Japanese, fully offline." data-zh-hant="繁體中文與日文即時對話翻譯，離線可用。">繁體中文與日文即時對話翻譯，離線可用。</p>
+          <span class="status coming" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+        </article>
+        <article class="series-card">
+          <span class="pair" data-en="CHINESE ⇄ VIETNAMESE" data-zh-hant="中越">中越</span>
+          <h3 data-en="譯下下 VIETNAM" data-zh-hant="譯下下 越南">譯下下 越南</h3>
+          <p data-en="Traditional Chinese and Vietnamese, with the same offline speed." data-zh-hant="繁體中文與越南文，同樣的離線速度。">繁體中文與越南文，同樣的離線速度。</p>
+          <span class="status planned" data-en="Planned" data-zh-hant="規劃中">規劃中</span>
+        </article>
+        <article class="series-card">
+          <span class="pair" data-en="CHINESE ⇄ ENGLISH" data-zh-hant="中英">中英</span>
+          <h3 data-en="譯下下 ENGLISH" data-zh-hant="譯下下 英文">譯下下 英文</h3>
+          <p data-en="Traditional Chinese and English, with the same offline speed." data-zh-hant="繁體中文與英文，同樣的離線速度。">繁體中文與英文，同樣的離線速度。</p>
+          <span class="status planned" data-en="Planned" data-zh-hant="規劃中">規劃中</span>
+        </article>
+        <article class="series-card">
+          <span class="pair" data-en="CHINESE ⇄ KOREAN" data-zh-hant="中韓">中韓</span>
+          <h3 data-en="譯下下 KOREA" data-zh-hant="譯下下 韓國">譯下下 韓國</h3>
+          <p data-en="Traditional Chinese and Korean, with the same offline speed." data-zh-hant="繁體中文與韓文，同樣的離線速度。">繁體中文與韓文，同樣的離線速度。</p>
+          <span class="status planned" data-en="Planned" data-zh-hant="規劃中">規劃中</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ How it works ============ -->
+  <section class="detail-section" aria-labelledby="flow-title">
+    <div class="section-side"><p class="section-label" data-en="How it works" data-zh-hant="使用流程">使用流程</p></div>
+    <div class="section-body">
+      <h2 id="flow-title" data-en="Three steps to a conversation" data-zh-hant="三個步驟開始對話">三個步驟開始對話</h2>
+      <ol class="flow">
+        <li class="flow-step">
+          <span class="flow-num">01</span>
+          <h3 data-en="Tap and speak Chinese" data-zh-hant="按下麥克風說中文">按下麥克風說中文</h3>
+          <p data-en="One big button. No menus to dig through while someone waits." data-zh-hant="一個大按鈕，不用在對方等待時翻找選單。">一個大按鈕，不用在對方等待時翻找選單。</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">02</span>
+          <h3 data-en="Translation appears and plays" data-zh-hant="譯文即時出現並播出">譯文即時出現並播出</h3>
+          <p data-en="Japanese text with furigana, spoken aloud right away — offline." data-zh-hant="日文譯文附假名注音，立刻播出——離線也可以。">日文譯文附假名注音，立刻播出——離線也可以。</p>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">03</span>
+          <h3 data-en="Hear the reply in Chinese" data-zh-hant="回話翻回中文">回話翻回中文</h3>
+          <p data-en="Their answer comes back in Traditional Chinese, so the conversation keeps flowing." data-zh-hant="對方的回話即時翻回繁體中文，對話自然接下去。">對方的回話即時翻回繁體中文，對話自然接下去。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Privacy ============ -->
+  <section class="detail-section" aria-labelledby="privacy-title">
+    <div class="section-side"><p class="section-label" data-en="Privacy" data-zh-hant="隱私">隱私</p></div>
+    <div class="section-body">
+      <h2 id="privacy-title" data-en="Privacy on your device" data-zh-hant="隱私留在裝置上">隱私留在裝置上</h2>
+      <p class="privacy-quote">「翻譯在本機完成，不需要帳號，也不上傳你的對話。」</p>
+      <p data-en="Translation happens on your device — no account, and your conversations are never uploaded." data-zh-hant=""></p>
+    </div>
+  </section>
+
+  <!-- ============ Availability (status text, no fake link) ============ -->
+  <section class="detail-section" aria-labelledby="download-title">
+    <div class="section-side"><p class="section-label" data-en="Availability" data-zh-hant="上架狀態">上架狀態</p></div>
+    <div class="download-panel">
+      <h2 id="download-title" data-en="Currently in review" data-zh-hant="目前審核中">目前審核中</h2>
+      <strong>Coming Soon</strong>
+      <p data-en="譯下下 JAPAN is not on the App Store yet; the App Store link will be added here after release. The rest of the series will follow." data-zh-hant="譯下下 JAPAN 尚未上架；App Store 連結將於上架後提供。系列其他語言陸續推出。">譯下下 JAPAN 尚未上架；App Store 連結將於上架後提供。系列其他語言陸續推出。</p>
+    </div>
+  </section>
+
+  <!-- ============ 4) Next app ============ -->
+  <section class="detail-section" aria-labelledby="next-title">
+    <div class="section-side"><p class="section-label" data-en="Next work" data-zh-hant="下一個作品">下一個作品</p></div>
+    <div class="section-body" style="max-width:none">
+      <a class="next-card ziwei" href="ziwei.html" aria-labelledby="next-title">
+        <span class="app-icon ziwei" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 30 30"><g fill="#35704F"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11.5" y="2" width="7" height="7" rx="2" opacity=".55"/><rect x="21" y="2" width="7" height="7" rx="2" opacity=".3"/><rect x="2" y="11.5" width="7" height="7" rx="2" opacity=".55"/><rect x="11.5" y="11.5" width="7" height="7" rx="2"/><rect x="21" y="11.5" width="7" height="7" rx="2" opacity=".55"/><rect x="2" y="21" width="7" height="7" rx="2" opacity=".3"/><rect x="11.5" y="21" width="7" height="7" rx="2" opacity=".55"/><rect x="21" y="21" width="7" height="7" rx="2"/></g></svg>
+        </span>
+        <span class="next-copy">
+          <span class="kicker" id="next-title" data-en="Next work" data-zh-hant="下一個作品">下一個作品</span>
+          <h3>Ziwei Bazi Trend</h3>
+          <p data-en="Your Ziwei chart, daily flow, and how you actually felt — kept together, so you can see your own rhythm over time." data-zh-hant="把紫微命盤、每日流運與心情精力放在一起，讓你看見自己一段時間的節奏。">把紫微命盤、每日流運與心情精力放在一起，讓你看見自己一段時間的節奏。</p>
+        </span>
+        <span class="next-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="contact">
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand">lwbro studio</p>
+      <p class="footer-tag" data-en="Personal record &amp; analysis apps." data-zh-hant="個人紀錄與分析 App。">個人紀錄與分析 App。</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="https://lwbroo.github.io/privacy/" target="_blank" rel="noopener noreferrer" data-en="Privacy Policy" data-zh-hant="隱私政策">隱私政策</a>
+      <a href="https://lwbroo.github.io/privacy/support.html" target="_blank" rel="noopener noreferrer" data-en="Support" data-zh-hant="支援">支援</a>
+      <a href="mailto:lwbro@me.com">lwbro@me.com</a>
+    </nav>
+    <p class="copyright">© 2026 Kurt Chiang / lwbro studio</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var KEY='lwbro-lang';
+  var DEFAULT='zh-Hant';
+  function apply(lang,persist){
+    var zh=(lang==='zh-Hant');
+    document.documentElement.setAttribute('lang',zh?'zh-Hant':'en');
+    var nodes=document.querySelectorAll('[data-en][data-zh-hant]');
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].textContent=nodes[i].getAttribute(zh?'data-zh-hant':'data-en');
+    }
+    var imgs=document.querySelectorAll('[data-alt-en][data-alt-zh-hant]');
+    for(var j=0;j<imgs.length;j++){
+      imgs[j].setAttribute('alt',imgs[j].getAttribute(zh?'data-alt-zh-hant':'data-alt-en'));
+    }
+    var title=document.querySelector('title[data-en][data-zh-hant]');
+    if(title){document.title=title.getAttribute(zh?'data-zh-hant':'data-en');}
+    var meta=document.querySelector('meta[name="description"][data-en]');
+    if(meta){meta.setAttribute('content',meta.getAttribute(zh?'data-zh-hant':'data-en'));}
+    var btns=document.querySelectorAll('.lang-switch [data-lang]');
+    for(var k=0;k<btns.length;k++){
+      btns[k].setAttribute('aria-pressed',String(btns[k].getAttribute('data-lang')===lang));
+    }
+    if(persist){try{localStorage.setItem(KEY,lang);}catch(e){}}
+  }
+  var btns=document.querySelectorAll('.lang-switch [data-lang]');
+  for(var k=0;k<btns.length;k++){
+    btns[k].addEventListener('click',function(){apply(this.getAttribute('data-lang'),true);});
+  }
+  var saved=null;
+  try{saved=localStorage.getItem(KEY);}catch(e){}
+  apply((saved==='zh-Hant'||saved==='en')?saved:DEFAULT);
+
+  var navBtn=document.querySelector('[data-nav-apps]');
+  var menu=document.getElementById('apps-menu');
+  if(navBtn&&menu){
+    function closeMenu(){menu.classList.remove('open');navBtn.setAttribute('aria-expanded','false');}
+    navBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=menu.classList.toggle('open');
+      navBtn.setAttribute('aria-expanded',String(open));
+    });
+    document.addEventListener('click',function(e){
+      if(!menu.contains(e.target)&&e.target!==navBtn){closeMenu();}
+    });
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){closeMenu();navBtn.focus();}
+    });
+  }
+})();
+</script>
+</body>
+</html>

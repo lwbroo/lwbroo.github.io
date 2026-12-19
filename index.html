@@ -19,9 +19,11 @@
   --tint-ziwei:#E7EEE3;     /* misty sage, from Ziwei mint */
   --tint-glyco:#F3E6DE;     /* misty apricot, from Glyco coral */
   --tint-western:#EFE7D8;   /* warm sand, from Western beige */
+  --tint-yixiaxia:#F7E4E8;    /* sakura pink, from YiXiaXia icon */
   --ziwei-deep:#35704F;
   --coral-deep:#A84A38;
   --sand-deep:#6F6250;
+  --yixiaxia-deep:#A03D57;
   --focus:#2D4A3E;
   --shadow:0 24px 60px rgba(28,27,25,.09);
   --phone-shadow:0 36px 70px rgba(28,27,25,.16),0 3px 10px rgba(28,27,25,.10),inset 0 0 0 1px rgba(255,255,255,.14);
@@ -127,6 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .status.available{background:var(--tint-ziwei);color:var(--ziwei-deep)}
 .status.coming{background:var(--white);color:var(--coral-deep);border:1px solid rgba(168,74,56,.36)}
 .status.development{background:var(--tint-western);color:var(--sand-deep)}
+.status.coming.yixiaxia{color:var(--yixiaxia-deep);border-color:rgba(160,61,87,.36)}
 /* ================= phone frame ================= */
 .phone{
   position:relative;aspect-ratio:1290/2796;
@@ -155,6 +158,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .app-icon.ziwei{background:var(--tint-ziwei)}
 .app-icon.glyco{background:var(--tint-glyco)}
 .app-icon.western{background:var(--tint-western)}
+.app-icon.yixiaxia{background:var(--tint-yixiaxia)}
+.app-icon{overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:cover;display:block}
 /* ================= hero ================= */
 .hero{padding-top:clamp(72px,10vw,128px);padding-bottom:clamp(56px,7vw,96px)}
 .hero h1{
@@ -197,6 +203,7 @@ html[lang="zh-Hant"] .section-title{letter-spacing:0;line-height:1.16}
 .app-card.ziwei{background:var(--tint-ziwei)}
 .app-card.glyco{background:var(--tint-glyco)}
 .app-card.western{background:var(--tint-western)}
+.app-card.yixiaxia{background:var(--tint-yixiaxia)}
 .app-card:hover{border-color:rgba(45,74,62,.35);box-shadow:var(--shadow)} /* accent use #3: hairline hover border */
 .card-info{display:grid;gap:16px;align-content:start;justify-items:start;padding-bottom:clamp(26px,3.6vw,48px)}
 .card-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -353,6 +360,10 @@ html[lang="zh-Hant"] .note-lines{line-height:1.78}
               <span class="m-name">Apsis</span>
               <span class="m-status" data-en="Available · Free" data-zh-hant="已上架 · 免費">Available · Free</span>
             </a>
+            <a href="yixiaxia.html" role="menuitem">
+              <span class="m-name">譯下下 JAPAN</span>
+              <span class="m-status" data-en="Coming Soon" data-zh-hant="審核中">Coming Soon</span>
+            </a>
           </div>
         </div>
         <a href="#studio" data-en="Studio" data-zh-hant="工作室">Studio</a>
@@ -372,8 +383,8 @@ html[lang="zh-Hant"] .note-lines{line-height:1.78}
     <h1 id="hero-title"><span class="line" data-en="Personal apps" data-zh-hant="個人 App">Personal apps</span><span class="line" data-en="made carefully" data-zh-hant="用心打造">made carefully</span></h1>
     <p class="hero-sub" data-en="An independent iOS studio crafting calm, focused tools for everyday life." data-zh-hant="專注打造安靜、順手、陪伴日常的獨立 iOS 工作室。">An independent iOS studio crafting calm, focused tools for everyday life.</p>
     <p class="hero-meta">
-      <span class="dotset" aria-hidden="true"><i style="background:var(--ziwei-deep)"></i><i style="background:var(--coral-deep)"></i><i style="background:var(--sand-deep)"></i></span>
-      <span data-en="3 apps · iPhone &amp; iPad" data-zh-hant="3 款 App · iPhone 與 iPad">3 apps · iPhone &amp; iPad</span>
+      <span class="dotset" aria-hidden="true"><i style="background:var(--ziwei-deep)"></i><i style="background:var(--coral-deep)"></i><i style="background:var(--sand-deep)"></i><i style="background:var(--yixiaxia-deep)"></i></span>
+      <span data-en="4 apps · iOS" data-zh-hant="4 款 App · iOS">4 apps · iOS</span>
     </p>
   </section>
 
@@ -499,6 +510,44 @@ html[lang="zh-Hant"] .note-lines{line-height:1.78}
           <div class="detail-chip" aria-hidden="true">
             <div class="chip-img"><img src="assets/western/02-light-planets.jpg" style="object-position:50% 20%" alt="" loading="lazy"></div>
             <span class="chip-cap" data-en="PLANETARY POSITIONS" data-zh-hant="行星位置">PLANETARY POSITIONS</span>
+          </div>
+        </div>
+      </article>
+      <!-- YiXiaXia (flipped) -->
+      <article class="app-card yixiaxia flip">
+        <div class="card-info">
+          <div class="card-top">
+            <span class="app-icon yixiaxia" aria-hidden="true">
+              <img src="assets/yixiaxia/icon.jpg" alt="">
+            </span>
+            <span class="status coming yixiaxia" data-en="Coming Soon" data-zh-hant="審核中">Coming Soon</span>
+          </div>
+          <div>
+            <h3 class="card-name">譯下下 JAPAN</h3>
+            <p class="card-sub" data-en="Real-time translator series" data-zh-hant="即時翻譯系列">Real-time translator series</p>
+          </div>
+          <p class="card-value" data-en="Offline real-time translation that is ready the moment you finish speaking. A lightweight translator series made for travel — Japanese first, with Vietnamese, English, and Korean to follow." data-zh-hant="離線也能即時翻譯，說完就譯好。為旅行而做的輕量翻譯系列，中日第一款，中越、中英、中韓陸續推出。">Offline real-time translation that is ready the moment you finish speaking. A lightweight translator series made for travel — Japanese first, with Vietnamese, English, and Korean to follow.</p>
+          <ul class="pills">
+            <li>iOS</li>
+            <li data-en="Offline real-time" data-zh-hant="離線即時翻譯">Offline real-time</li>
+          </ul>
+          <ul class="mini-flow" aria-label="How it works">
+            <li><span class="n">1</span><span data-en="Speak Chinese" data-zh-hant="說中文">Speak Chinese</span></li>
+            <li class="mf-arrow" aria-hidden="true">→</li>
+            <li><span class="n">2</span><span data-en="Instant translation" data-zh-hant="即時譯出">Instant translation</span></li>
+            <li class="mf-arrow" aria-hidden="true">→</li>
+            <li><span class="n">3</span><span data-en="Hear the reply" data-zh-hant="聽懂回話">Hear the reply</span></li>
+          </ul>
+          <a class="explore-link" href="yixiaxia.html"><span data-en="Explore App" data-zh-hant="深入了解">Explore App</span><span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="card-stage">
+          <div class="phone">
+            <span class="island"></span>
+            <div class="screen"><img src="assets/yixiaxia/01-conversation.jpg" alt="譯下下 JAPAN — conversation translation screen" data-alt-en="譯下下 JAPAN — conversation translation screen" data-alt-zh-hant="譯下下 JAPAN — 對話翻譯畫面"></div>
+          </div>
+          <div class="detail-chip" aria-hidden="true">
+            <div class="chip-img"><img src="assets/yixiaxia/01-conversation.jpg" style="object-position:50% 18%" alt="" loading="lazy"></div>
+            <span class="chip-cap" data-en="OFFLINE 81MS" data-zh-hant="離線 81MS">OFFLINE 81MS</span>
           </div>
         </div>
       </article>

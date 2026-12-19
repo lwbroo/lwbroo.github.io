@@ -19,6 +19,7 @@
   --tint-ziwei:#E7EEE3;
   --tint-glyco:#F3E6DE;
   --tint-western:#EFE7D8;
+  --tint-yixiaxia:#F7E4E8;
   --ziwei-deep:#35704F;
   --coral-deep:#A84A38;
   --sand-deep:#6F6250;
@@ -115,6 +116,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .app-icon svg{display:block}
 .app-icon.ziwei{background:var(--tint-ziwei)}
 .app-icon.western{background:var(--tint-western)}
+.app-icon.yixiaxia{background:var(--tint-yixiaxia)}
+.app-icon img{width:100%;height:100%;object-fit:cover;display:block}
 /* ================= 1) page hero + status ================= */
 .page-hero{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(44px,6vw,72px);display:grid;gap:36px}
 .title-stack{display:grid;gap:18px;justify-items:start}
@@ -226,7 +229,7 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
   transition:border-color .3s var(--ease),transform .3s var(--ease);
 }
 .next-card:hover{border-color:rgba(45,74,62,.35);transform:translateY(-3px)}
-.next-card.ziwei{background:var(--tint-ziwei)}
+.next-card.yixiaxia{background:var(--tint-yixiaxia)}
 .next-copy{display:grid;gap:6px;flex:1 1 240px}
 .next-copy .kicker{color:var(--muted)}
 .next-copy h3{font-size:clamp(1.5rem,2.8vw,2.1rem);letter-spacing:-.025em;font-weight:830;line-height:1.1}
@@ -294,6 +297,10 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
             <a href="western.html" role="menuitem">
               <span class="m-name">Apsis</span>
               <span class="m-status" data-en="Available · Free" data-zh-hant="已上架 · 免費">Available · Free</span>
+            </a>
+            <a href="yixiaxia.html" role="menuitem">
+              <span class="m-name">譯下下 JAPAN</span>
+              <span class="m-status" data-en="Coming Soon" data-zh-hant="審核中">Coming Soon</span>
             </a>
           </div>
         </div>
@@ -478,14 +485,14 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
   <section class="detail-section" aria-labelledby="next-title">
     <div class="section-side"><p class="section-label" data-en="Next work" data-zh-hant="下一個作品">Next work</p></div>
     <div class="section-body" style="max-width:none">
-      <a class="next-card ziwei" href="ziwei.html" aria-labelledby="next-title">
-        <span class="app-icon ziwei" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 30 30"><g fill="#35704F"><rect x="2" y="2" width="7" height="7" rx="2"/><rect x="11.5" y="2" width="7" height="7" rx="2" opacity=".55"/><rect x="21" y="2" width="7" height="7" rx="2" opacity=".3"/><rect x="2" y="11.5" width="7" height="7" rx="2" opacity=".55"/><rect x="11.5" y="11.5" width="7" height="7" rx="2"/><rect x="21" y="11.5" width="7" height="7" rx="2" opacity=".55"/><rect x="2" y="21" width="7" height="7" rx="2" opacity=".3"/><rect x="11.5" y="21" width="7" height="7" rx="2" opacity=".55"/><rect x="21" y="21" width="7" height="7" rx="2"/></g></svg>
+      <a class="next-card yixiaxia" href="yixiaxia.html" aria-labelledby="next-title">
+        <span class="app-icon yixiaxia" aria-hidden="true">
+          <img src="assets/yixiaxia/icon.jpg" alt="">
         </span>
         <span class="next-copy">
           <span class="kicker" id="next-title" data-en="Next work" data-zh-hant="下一個作品">Next work</span>
-          <h3>Ziwei Bazi Trend</h3>
-          <p data-en="Your Ziwei chart, daily flow, and how you actually felt — kept together, so you can see your own rhythm over time." data-zh-hant="把紫微命盤、每日流運與心情精力放在一起，讓你看見自己一段時間的節奏。">Your Ziwei chart, daily flow, and how you actually felt — kept together, so you can see your own rhythm over time.</p>
+          <h3>譯下下 JAPAN</h3>
+          <p data-en="An offline real-time translator for travel — speak, and the translation is ready before the moment passes." data-zh-hant="離線也能即時翻譯的旅行小幫手，說完就譯好，快到跟得上對話。">An offline real-time translator for travel — speak, and the translation is ready before the moment passes.</p>
         </span>
         <span class="next-arrow" aria-hidden="true">→</span>
       </a>
