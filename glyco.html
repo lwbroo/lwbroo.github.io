@@ -118,6 +118,12 @@ html[lang="zh-Hant"] .page-title{letter-spacing:-.01em;line-height:1.06}
 .page-lede{max-width:30ch;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.35;letter-spacing:-.015em;font-weight:700;text-wrap:balance}
 html[lang="zh-Hant"] .page-lede{line-height:1.6}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
+.store-badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:14px;transition:transform .2s var(--ease),opacity .2s}
+.store-badge:hover{opacity:.88;transform:translateY(-1px)}
+.sb-lines{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.sb-small{font-size:11px;opacity:.75;font-weight:600}
+.sb-big{font-size:17px;font-weight:800;letter-spacing:.01em}
+
 .status-note{
   display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:12px 18px;
   border-radius:15px;background:var(--card);color:var(--muted);font-weight:700;font-size:.98rem;line-height:1.35;
@@ -263,7 +269,7 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
             </a>
             <a href="glyco.html" role="menuitem">
               <span class="m-name">Glyco Navigator</span>
-              <span class="m-status" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+              <span class="m-status" data-en="Available · Free" data-zh-hant="已上架 · 免費">已上架 · 免費</span>
             </a>
             <a href="western.html" role="menuitem">
               <span class="m-name">Apsis</span>
@@ -290,11 +296,14 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
   <section class="page-hero" aria-labelledby="app-title">
     <div>
       <div class="title-stack">
-        <span class="status coming" data-en="Coming Soon" data-zh-hant="審核中">審核中</span>
+        <span class="status available" data-en="Available" data-zh-hant="已上架">已上架</span>
         <h1 class="page-title" id="app-title">Glyco Navigator</h1>
         <p class="page-lede" data-en="A glucose and meal journal — give every meal and reading its context." data-zh-hant="血糖與飲食紀錄工具，讓每一餐與血糖變化留下脈絡。">血糖與飲食紀錄工具，讓每一餐與血糖變化留下脈絡。</p>
         <div class="cta-row">
-          <span class="status-note" data-en="Not on the App Store yet — the link will be added here after release." data-zh-hant="尚未上架 — App Store 連結將於上架後提供。">尚未上架 — App Store 連結將於上架後提供。</span>
+          <a class="store-badge" href="https://apps.apple.com/app/id6797209271" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="24" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            <span class="sb-lines"><span class="sb-small" data-en="Download on the" data-zh-hant="下載">下載</span><span class="sb-big">App Store</span></span>
+          </a>
         </div>
       </div>
     </div>
@@ -305,7 +314,7 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
       </div>
     </div>
     <dl class="hero-facts" aria-label="App facts">
-      <div class="fact"><dt data-en="Status" data-zh-hant="狀態">狀態</dt><dd data-en="Coming Soon — in review" data-zh-hant="審核中">審核中</dd></div>
+      <div class="fact"><dt data-en="Status" data-zh-hant="狀態">狀態</dt><dd data-en="Available · Free" data-zh-hant="已上架 · 免費">已上架 · 免費</dd></div>
       <div class="fact"><dt data-en="Focus" data-zh-hant="主題">主題</dt><dd data-en="Glucose &amp; meals" data-zh-hant="血糖與飲食">血糖與飲食</dd></div>
       <div class="fact"><dt data-en="Free allowance" data-zh-hant="免費額度">免費額度</dt><dd data-en="3 analyses per week" data-zh-hant="每週 3 次分析">每週 3 次分析</dd></div>
       <div class="fact"><dt data-en="Subscription" data-zh-hant="訂閱">訂閱</dt><dd>Unlimited Monthly</dd></div>
@@ -450,9 +459,14 @@ html[lang="zh-Hant"] .craft-copy h3{letter-spacing:0}
   <section class="detail-section" aria-labelledby="download-title">
     <div class="section-side"><p class="section-label" data-en="Availability" data-zh-hant="上架狀態">上架狀態</p></div>
     <div class="download-panel">
-      <h2 id="download-title" data-en="Currently in review" data-zh-hant="目前審核中">目前審核中</h2>
-      <strong>Coming Soon</strong>
-      <p data-en="Glyco Navigator is not on the App Store yet; the App Store link will be added here after release." data-zh-hant="Glyco Navigator 尚未上架；App Store 連結將於上架後提供。">Glyco Navigator 尚未上架；App Store 連結將於上架後提供。</p>
+      <h2 id="download-title" data-en="Download on the App Store" data-zh-hant="App Store 下載">App Store 下載</h2>
+      <p data-en="Free on iPhone, with 3 free analyses per week." data-zh-hant="免費下載。支援 iPhone，每週 3 次免費分析。">免費下載。支援 iPhone，每週 3 次免費分析。</p>
+      <div class="cta-row">
+        <a class="store-badge" href="https://apps.apple.com/app/id6797209271" target="_blank" rel="noopener noreferrer">
+            <svg width="24" height="24" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            <span class="sb-lines"><span class="sb-small" data-en="Download on the" data-zh-hant="下載">下載</span><span class="sb-big">App Store</span></span>
+          </a>
+      </div>
     </div>
   </section>
 
