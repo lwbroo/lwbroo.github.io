@@ -41,6 +41,7 @@ h1 em{font-style:italic;color:var(--terra)}
 .d-cap{font-size:14.5px;fill:var(--muted)}
 .d-owner{font-size:11.5px;font-weight:600}
 .d-legend{font-size:13.5px;font-weight:550}
+.diagram text.d-light{fill:#F5F1E8}.diagram text.d-white{fill:#fff}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{border:1px solid var(--rule);border-radius:18px;padding:28px 24px;background:rgba(255,255,255,.35)}
 .card .no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--terra);font-weight:600}
@@ -114,6 +115,14 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#964628"/></marker></defs>
 <!-- TODAY -->
 <text class="d-title" x="20" y="34" data-en="TODAY" data-zh="現在">TODAY</text>
+<g fill="none" stroke-width="2.5">
+<path d="M105 98 C120 180 170 250 205 306" stroke="#B3402A"/>
+<path d="M303 90 C300 170 280 240 262 306" stroke="#B3402A" stroke-dasharray="6 6"/>
+<path d="M127 172 C150 230 185 270 215 306" stroke="rgba(30,51,40,.45)" stroke-dasharray="6 6"/>
+<path d="M337 164 C320 230 295 272 278 306" stroke="#B3402A"/>
+<path d="M121 248 C150 278 180 296 200 310" stroke="#B3402A"/>
+<path d="M327 234 C310 272 292 296 282 310" stroke="rgba(30,51,40,.45)"/>
+</g>
 <g fill="#fff" stroke="#D4CCBC">
 <rect x="30" y="58" width="150" height="40" rx="12"/><rect x="228" y="50" width="150" height="40" rx="12"/>
 <rect x="52" y="132" width="150" height="40" rx="12"/><rect x="262" y="124" width="150" height="40" rx="12"/>
@@ -124,26 +133,18 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <text x="127" y="158">Slack AI</text><text x="337" y="150">Email AI</text>
 <text x="121" y="234" data-en="MCP connector" data-zh="MCP 連接器">MCP connector</text><text x="327" y="226" data-en="CRM plugin" data-zh="CRM 外掛">CRM plugin</text>
 </g>
-<g fill="none" stroke-width="2.5">
-<path d="M105 98 C120 180 170 250 205 306" stroke="#B3402A"/>
-<path d="M303 90 C300 170 280 240 262 306" stroke="#B3402A" stroke-dasharray="6 6"/>
-<path d="M127 172 C150 230 185 270 215 306" stroke="rgba(30,51,40,.45)" stroke-dasharray="6 6"/>
-<path d="M337 164 C320 230 295 272 278 306" stroke="#B3402A"/>
-<path d="M121 248 C150 278 180 296 200 310" stroke="#B3402A"/>
-<path d="M327 234 C310 272 292 296 282 310" stroke="rgba(30,51,40,.45)"/>
-</g>
-<g><circle cx="196" cy="118" r="13" fill="#B3402A"/><text x="196" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">?</text>
-<circle cx="352" cy="262" r="13" fill="#B3402A"/><text x="352" y="268" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">?</text></g>
-<rect x="88" y="258" width="104" height="24" rx="12" fill="#B3402A"/>
-<text x="140" y="275" text-anchor="middle" font-size="12.5" font-weight="650" fill="#fff" data-en="No owner" data-zh="沒人負責">No owner</text>
+<g><circle cx="196" cy="118" r="13" fill="#B3402A"/><text class="d-white" x="196" y="124" text-anchor="middle" font-size="15" font-weight="700">?</text>
+<circle cx="408" cy="286" r="13" fill="#B3402A"/><text class="d-white" x="408" y="292" text-anchor="middle" font-size="15" font-weight="700">?</text></g>
+<rect x="222" y="262" width="104" height="24" rx="12" fill="#B3402A"/>
+<text class="d-white" x="274" y="279" text-anchor="middle" font-size="12.5" font-weight="650" data-en="No owner" data-zh="沒人負責">No owner</text>
 <rect x="140" y="308" width="250" height="66" rx="14" fill="#1E3328"/>
-<text x="265" y="336" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F1E8" data-en="Customer data · Finance" data-zh="客戶資料 · 財務">Customer data · Finance</text>
-<text x="265" y="359" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F1E8" data-en="Email · Files" data-zh="郵件 · 檔案">Email · Files</text>
+<text class="d-light" x="265" y="336" text-anchor="middle" font-size="16" font-weight="600" data-en="Customer data · Finance" data-zh="客戶資料 · 財務">Customer data · Finance</text>
+<text class="d-light" x="265" y="359" text-anchor="middle" font-size="16" font-weight="600" data-en="Email · Files" data-zh="郵件 · 檔案">Email · Files</text>
 <text class="d-cap" x="20" y="414" data-en="Adopted team by team. Scopes unknown." data-zh="各團隊自己導入，權限範圍沒人知道。">Adopted team by team. Scopes unknown.</text>
 <!-- CENTER ARROW -->
 <line x1="432" y1="216" x2="600" y2="216" stroke="#964628" stroke-width="3" marker-end="url(#ah)"/>
 <rect x="446" y="158" width="140" height="34" rx="17" fill="#964628"/>
-<text x="516" y="181" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff" data-en="7-DAY CHECKUP" data-zh="7 天健檢">7-DAY CHECKUP</text>
+<text class="d-white" x="516" y="181" text-anchor="middle" font-size="14.5" font-weight="700" data-en="7-DAY CHECKUP" data-zh="7 天健檢">7-DAY CHECKUP</text>
 <!-- AFTER -->
 <text class="d-title" x="648" y="34" data-en="AFTER 7 DAYS" data-zh="7 天之後">AFTER 7 DAYS</text>
 <g fill="#fff" stroke="#D4CCBC">
