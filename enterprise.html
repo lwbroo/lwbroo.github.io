@@ -1,171 +1,334 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>lwbro studio — Enterprise Solutions</title>
-<meta name="description" content="AI & MCP Readiness + Data-Leak Checkup. Technology with intention.">
+<meta name="description" content="AI & MCP Readiness + Data-Leak Checkup: see exactly which AI tools can reach your customer data, and who owns each one. Fixed price, 7 days.">
 <style>
-:root{--paper:#F5F1E8;--forest:#1E3328;--deep:#15251D;--terra:#964628;--rule:#D4CCBC;--muted:rgba(30,51,40,.68)}
+:root{--paper:#F5F1E8;--forest:#1E3328;--deep:#15251D;--terra:#964628;--rule:#D4CCBC;--muted:rgba(30,51,40,.68);--red:#B3402A;--amber:#C08A2D;--green:#3E7A4E}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Inter,"Noto Sans TC","PingFang TC",system-ui,sans-serif;background:var(--paper);color:var(--forest);font-size:16px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+body{font-family:Inter,"Noto Sans TC","PingFang TC",system-ui,sans-serif;background:var(--paper);color:var(--forest);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}a:hover{color:var(--terra)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
 .muted{color:var(--muted)}.terra{color:var(--terra)}
-.ribbon{border-bottom:1px solid var(--rule);padding:8px 0}.ribbon .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.ribbon .mono{color:var(--terra)}
 nav{border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:10}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;gap:20px;flex-wrap:wrap}
 .logo{font-size:17px;font-weight:500;letter-spacing:-.02em}.logo span{color:var(--terra)}
 .links{display:flex;gap:28px;align-items:center;flex-wrap:wrap;font-size:15px}
 .lang button{background:none;border:1px solid var(--rule);color:var(--forest);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:13px}
 .lang button.on{background:var(--forest);color:var(--paper);border-color:var(--forest)}
-section{padding:clamp(72px,9vw,128px) 0}section+section{border-top:1px solid var(--rule)}
-.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:48px}
-.sec-head .mono{grid-column:1/4;color:var(--terra);padding-top:6px}.sec-head h2{grid-column:4/11}
-h2{font-size:clamp(24px,2.2vw,28px);line-height:1.3;letter-spacing:-.02em;font-weight:500}
-h3{font-size:18px;line-height:1.4;letter-spacing:-.01em;font-weight:500}p{font-size:15.5px}
-.hero{padding:clamp(72px,10vw,128px) 0 clamp(64px,8vw,96px)}
-.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
-.hero-main{grid-column:1/8}.hero-side{grid-column:9/13;border-left:1px solid var(--rule);padding-left:28px;display:flex;flex-direction:column;gap:20px;justify-content:flex-end}
-.hero .mono{color:var(--terra);margin-bottom:28px;display:block}
-h1{font-size:clamp(1.625rem,1.2rem + 1.5vw,2.5rem);line-height:1.18;letter-spacing:-.02em;font-weight:500;max-width:16em}
+section{padding:clamp(64px,8vw,112px) 0}section+section{border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-bottom:44px}
+.sec-head .mono{grid-column:1/4;color:var(--terra);padding-top:6px}.sec-head h2{grid-column:4/12}
+h2{font-size:clamp(25px,2.4vw,32px);line-height:1.3;letter-spacing:-.02em;font-weight:550}
+h3{font-size:18px;line-height:1.4;letter-spacing:-.01em;font-weight:550}p{font-size:15.5px}
+.hero{padding:clamp(64px,9vw,112px) 0 clamp(56px,7vw,88px)}
+.hero .mono{color:var(--terra);display:block;margin-bottom:26px}
+h1{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.1rem);line-height:1.16;letter-spacing:-.025em;font-weight:550;max-width:19em}
 h1 em{font-style:italic;color:var(--terra)}
-.lede{margin-top:28px;max-width:34em;color:var(--muted);font-size:16px}
-.cta-row{margin-top:40px;display:flex;gap:32px;flex-wrap:wrap;align-items:center}
-.cta{font-size:15.5px;font-weight:500;border-bottom:1px solid var(--terra);padding-bottom:2px;color:var(--terra)}
-.cta:hover{color:var(--forest);border-color:var(--forest)}.cta-quiet{font-size:15.5px;color:var(--muted)}
-.hero-side .row{border-top:1px solid var(--rule);padding-top:14px}.hero-side .row:first-child{border-top:none;padding-top:0}
-.hero-side .num{font-size:22px;font-weight:500;letter-spacing:-.02em}.hero-side .mono{color:var(--muted);margin:2px 0 0}
-.list{border-top:1px solid var(--rule)}
-.list-item{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:start}
-.list-item .no{grid-column:1/2;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--terra);padding-top:5px;font-weight:500}
-.list-item h3{grid-column:2/6}.list-item p{grid-column:6/12;color:var(--muted)}
-.list-item .arrow{grid-column:12/13;text-align:right;color:var(--terra);font-size:17px}
-.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}.cols .left{grid-column:1/6}.cols .right{grid-column:7/13}
-.cols p{color:var(--muted)}.cols p+p{margin-top:18px}.cols h3{margin-bottom:16px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
-caption{text-align:left;padding-bottom:16px}
-th{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;padding:12px 16px 12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}td:first-child{font-weight:500}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.dot.r{background:#B3402A}.dot.y{background:#C08A2D}.dot.g{background:#3E7A4E}
-.sample-note{margin-top:16px;color:var(--muted);font-size:14px}
+.lede{margin-top:26px;max-width:44em;color:var(--muted);font-size:17.5px}
+.cta-row{margin-top:36px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:var(--paper);font-size:16px;font-weight:550;padding:15px 28px;border-radius:999px;transition:background .2s,transform .2s}
+.btn:hover{background:var(--terra);color:#fff;transform:translateY(-1px)}
+.cta-quiet{font-size:15.5px;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.facts{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+.fact{border:1px solid var(--rule);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:500;background:rgba(255,255,255,.35)}
+.fact b{color:var(--terra);font-weight:700}
+.diagram{margin-top:56px;border:1px solid var(--rule);border-radius:20px;background:rgba(255,255,255,.4);padding:clamp(16px,3vw,36px);overflow-x:auto}
+.diagram svg{display:block;min-width:780px;width:100%;height:auto}
+.diagram text{font-family:Inter,"Noto Sans TC","PingFang TC",system-ui,sans-serif;fill:var(--forest)}
+.d-title{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px;letter-spacing:.14em;font-weight:600}
+.d-pill{font-size:15.5px;font-weight:550}
+.d-cap{font-size:14.5px;fill:var(--muted)}
+.d-owner{font-size:11.5px;font-weight:600}
+.d-legend{font-size:13.5px;font-weight:550}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{border:1px solid var(--rule);border-radius:18px;padding:28px 24px;background:rgba(255,255,255,.35)}
+.card .no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;color:var(--terra);font-weight:600}
+.card svg{display:block;margin:18px 0 16px}
+.card p{color:var(--muted);margin-top:8px;font-size:15px}
+.timeline{display:flex;gap:6px;margin-bottom:28px}
+.tl-seg{border-radius:12px;padding:18px 18px 16px;min-width:0}
+.tl-seg .days{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.tl-seg h3{margin:8px 0 6px;font-size:16.5px}
+.tl-seg p{font-size:14px;color:var(--muted)}
+.tl-1{flex:2;background:rgba(150,70,40,.12)}.tl-2{flex:3;background:rgba(30,51,40,.08)}
+.tl-3{flex:1.4;background:rgba(192,138,45,.16)}.tl-4{flex:1.6;background:rgba(62,122,78,.15)}
+.callout{border:1px dashed var(--terra);border-radius:14px;padding:18px 22px;font-size:16px}
+.callout b{color:var(--terra)}
+.heat{display:grid;grid-template-columns:190px repeat(4,1fr);gap:6px;min-width:680px}
+.heat-wrap{overflow-x:auto}
+.heat .hh{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px;font-weight:600}
+.heat .tool{display:flex;align-items:center;font-weight:550;font-size:15.5px;padding:14px 12px 14px 0}
+.cell{border-radius:12px;padding:14px 12px;font-size:13.5px;display:flex;align-items:center;gap:8px;min-height:56px}
+.cell .dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%}
+.cell.r{background:rgba(179,64,42,.15)}.cell.r .dot{background:var(--red)}
+.cell.y{background:rgba(192,138,45,.18)}.cell.y .dot{background:var(--amber)}
+.cell.g{background:rgba(62,122,78,.15)}.cell.g .dot{background:var(--green)}
+.cell.n{background:rgba(30,51,40,.05);color:var(--muted)}
+.legend{display:flex;gap:26px;flex-wrap:wrap;margin-top:22px;font-size:14.5px;font-weight:550}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend .dot{width:10px;height:10px;border-radius:50%}
+.sample-note{margin-top:14px;color:var(--muted);font-size:14px}
+.findings{margin-top:30px;border-top:1px solid var(--rule)}
+.findings li{list-style:none;padding:14px 0;border-bottom:1px solid var(--rule);font-size:15.5px;color:var(--muted)}
+.findings b{color:var(--forest);font-weight:550}
 .price-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 .price-main{grid-column:1/7}.price-side{grid-column:8/13;border-left:1px solid var(--rule);padding-left:28px}
-.price{font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;font-weight:500;line-height:1.2}
-.price .was{color:var(--muted);font-size:17px;text-decoration:line-through;margin-left:10px}
-.terms{margin-top:20px;color:var(--muted)}.terms li{list-style:none;padding:10px 0;border-top:1px solid var(--rule);font-size:15.5px}.terms li:first-child{border-top:none}
+.price{font-size:clamp(34px,3.4vw,44px);letter-spacing:-.02em;font-weight:600;line-height:1.15}
+.price .was{color:var(--muted);font-size:19px;text-decoration:line-through;margin-left:12px;font-weight:450}
+.terms{margin-top:8px}.terms li{list-style:none;padding:12px 0;border-top:1px solid var(--rule);font-size:15.5px}
+.terms li:first-child{border-top:none}
 details{border-bottom:1px solid var(--rule);padding:22px 0}details:first-of-type{border-top:1px solid var(--rule)}
-summary{cursor:pointer;font-size:16.5px;font-weight:500;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:24px}
+summary{cursor:pointer;font-size:16.5px;font-weight:550;letter-spacing:-.01em;list-style:none;display:flex;justify-content:space-between;gap:24px}
 summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--terra);font-weight:400}
 details[open] summary::after{content:"–"}details p{margin-top:14px;color:var(--muted);max-width:46em}
-.placeholder{border:1px dashed var(--rule);padding:28px;color:var(--muted);font-size:14.5px}
-.placeholder .mono{color:var(--terra);display:block;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}.cols .left{grid-column:1/6}.cols .right{grid-column:7/13}
+.cols p{color:var(--muted)}.cols p+p{margin-top:18px}
 footer{background:var(--deep);color:var(--paper);padding:72px 0 48px}
 footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .mono{color:#E0A583}
 .foot-bottom{margin-top:64px;padding-top:24px;border-top:1px solid rgba(245,241,232,.18);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(245,241,232,.6);font-size:13.5px}
-@media(max-width:820px){.hero-main,.hero-side,.sec-head .mono,.sec-head h2,.cols .left,.cols .right,.price-main,.price-side{grid-column:1/13}
-.hero-side,.price-side{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:28px}
-.list-item .no{grid-column:1/3}.list-item h3{grid-column:3/12}.list-item p{grid-column:3/12}.list-item .arrow{display:none}section{padding:72px 0}}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.timeline{flex-direction:column}}
+@media(max-width:820px){.sec-head .mono,.sec-head h2,.cols .left,.cols .right,.price-main,.price-side{grid-column:1/13}
+.price-side{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:28px}section{padding:64px 0}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
 </style></head><body>
-<div class="ribbon"><div class="wrap"><span class="mono">Preview</span><span class="mono" data-en="Enterprise Solutions — lwbro studio" data-zh="企業方案 — lwbro studio">Enterprise Solutions — lwbro studio</span></div></div>
 <nav><div class="wrap"><a class="logo" href="#top">lwbro<span>.</span>studio</a>
-<div class="links"><a href="#checkup" data-en="AI Checkup" data-zh="AI 健檢">AI Checkup</a><a href="#process" data-en="Process" data-zh="流程">Process</a><a href="#studio" data-en="Studio" data-zh="工作室">Studio</a><a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
+<div class="links"><a href="#checkup" data-en="AI Checkup" data-zh="AI 健檢">AI Checkup</a><a href="#process" data-en="Process" data-zh="流程">Process</a><a href="#pricing" data-en="Pricing" data-zh="價格">Pricing</a><a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
 <span class="lang"><button data-l="en" class="on" onclick="setLang('en')">EN</button> <button data-l="zh" onclick="setLang('zh')">繁中</button></span></div></div></nav>
 
-<header class="hero" id="top"><div class="wrap"><div class="hero-grid">
-<div class="hero-main">
-<span class="mono" data-en="Enterprise Solutions · Taipei → Worldwide" data-zh="企業方案 · 台北 → 全球">Enterprise Solutions · Taipei → Worldwide</span>
-<h1 data-en="Technology with <em>intention.</em>" data-zh="有意圖的<em>技術。</em>">Technology with <em>intention.</em></h1>
-<p class="lede" data-en="lwbro studio is an independent creative technology studio. We help companies see clearly what their AI tools can access — and decide, deliberately, what they should." data-zh="lwbro studio 是獨立的創意科技工作室。我們協助企業看清楚 AI 工具能存取什麼，並有意識地決定它應該存取什麼。">lwbro studio is an independent creative technology studio. We help companies see clearly what their AI tools can access — and decide, deliberately, what they should.</p>
-<div class="cta-row"><a class="cta" href="#checkup" data-en="Explore AI Checkup →" data-zh="了解 AI 健檢 →">Explore AI Checkup →</a><a class="cta-quiet" href="#studio" data-en="About the studio ↗" data-zh="關於工作室 ↗">About the studio ↗</a></div>
+<header class="hero" id="top"><div class="wrap">
+<span class="mono" data-en="Enterprise Solutions · AI &amp; MCP Readiness + Data-Leak Checkup" data-zh="企業方案 · AI 與 MCP 就緒度＋資料外洩健檢">Enterprise Solutions · AI &amp; MCP Readiness + Data-Leak Checkup</span>
+<h1 data-en="See exactly which AI tools can reach your customer data — <em>and who owns each one</em>" data-zh="看清楚哪些 AI 工具能碰到你的客戶資料，<em>以及每一條連線誰負責</em>">See exactly which AI tools can reach your customer data — <em>and who owns each one</em></h1>
+<p class="lede" data-en="Your teams adopted AI tools one by one. Nobody has the full picture of what they can access. We map it for you in seven days: every tool, every data link, rated red, yellow or green, with a named owner — plus the one automation worth building next." data-zh="你的團隊一個一個導入了 AI 工具，但沒有人看得清它們能存取什麼。我們用七天幫你畫出來：每個工具、每條資料連線，標上紅黃綠風險與負責人——再加上最值得先做的那一個自動化。">Your teams adopted AI tools one by one. Nobody has the full picture of what they can access. We map it for you in seven days: every tool, every data link, rated red, yellow or green, with a named owner — plus the one automation worth building next.</p>
+<div class="cta-row"><a class="btn" href="#contact" data-en="Start the 7-day checkup →" data-zh="開始 7 天健檢 →">Start the 7-day checkup →</a><a class="cta-quiet" href="#sample" data-en="See a sample map ↓" data-zh="看範例地圖 ↓">See a sample map ↓</a></div>
+<div class="facts">
+<span class="fact"><b>US$599</b> <span data-en="founding rate" data-zh="創始價">founding rate</span></span>
+<span class="fact"><b>7</b> <span data-en="days, fixed scope" data-zh="天，固定範圍">days, fixed scope</span></span>
+<span class="fact"><b>≈90</b> <span data-en="minutes of your time" data-zh="分鐘你的時間">minutes of your time</span></span>
+<span class="fact" data-en="Read-only · no passwords, ever" data-zh="唯讀檢視 · 絕不索取密碼">Read-only · no passwords, ever</span>
+<span class="fact" data-en="Remote, worldwide · EN / 繁中" data-zh="全球遠端 · EN / 繁中">Remote, worldwide · EN / 繁中</span>
 </div>
-<aside class="hero-side">
-<div class="row"><div class="num">7 <span data-en="days" data-zh="天">days</span></div><p class="mono" data-en="Checkup delivery" data-zh="健檢交付">Checkup delivery</p></div>
-<div class="row"><div class="num">0</div><p class="mono" data-en="Passwords requested" data-zh="要求提供的密碼">Passwords requested</p></div>
-<div class="row"><div class="num">1</div><p class="mono" data-en="Permission map, one page" data-zh="一頁權限地圖">Permission map, one page</p></div>
-</aside></div></div></header>
+
+<div class="diagram" role="img" aria-label="Diagram: today, AI tools connect to company data with unknown scopes and no owners. After the 7-day checkup, every link is mapped, rated red yellow green, and owned.">
+<svg viewBox="0 0 1160 486" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#964628"/></marker></defs>
+<!-- TODAY -->
+<text class="d-title" x="20" y="34" data-en="TODAY" data-zh="現在">TODAY</text>
+<g fill="#fff" stroke="#D4CCBC">
+<rect x="30" y="58" width="150" height="40" rx="12"/><rect x="228" y="50" width="150" height="40" rx="12"/>
+<rect x="52" y="132" width="150" height="40" rx="12"/><rect x="262" y="124" width="150" height="40" rx="12"/>
+<rect x="36" y="208" width="170" height="40" rx="12"/><rect x="252" y="200" width="150" height="40" rx="12"/>
+</g>
+<g class="d-pill" text-anchor="middle">
+<text x="105" y="84">ChatGPT</text><text x="303" y="76">Claude</text>
+<text x="127" y="158">Slack AI</text><text x="337" y="150">Email AI</text>
+<text x="121" y="234" data-en="MCP connector" data-zh="MCP 連接器">MCP connector</text><text x="327" y="226" data-en="CRM plugin" data-zh="CRM 外掛">CRM plugin</text>
+</g>
+<g fill="none" stroke-width="2.5">
+<path d="M105 98 C120 180 170 250 205 306" stroke="#B3402A"/>
+<path d="M303 90 C300 170 280 240 262 306" stroke="#B3402A" stroke-dasharray="6 6"/>
+<path d="M127 172 C150 230 185 270 215 306" stroke="rgba(30,51,40,.45)" stroke-dasharray="6 6"/>
+<path d="M337 164 C320 230 295 272 278 306" stroke="#B3402A"/>
+<path d="M121 248 C150 278 180 296 200 310" stroke="#B3402A"/>
+<path d="M327 234 C310 272 292 296 282 310" stroke="rgba(30,51,40,.45)"/>
+</g>
+<g><circle cx="196" cy="118" r="13" fill="#B3402A"/><text x="196" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">?</text>
+<circle cx="352" cy="262" r="13" fill="#B3402A"/><text x="352" y="268" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">?</text></g>
+<rect x="88" y="258" width="104" height="24" rx="12" fill="#B3402A"/>
+<text x="140" y="275" text-anchor="middle" font-size="12.5" font-weight="650" fill="#fff" data-en="No owner" data-zh="沒人負責">No owner</text>
+<rect x="140" y="308" width="250" height="66" rx="14" fill="#1E3328"/>
+<text x="265" y="336" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F1E8" data-en="Customer data · Finance" data-zh="客戶資料 · 財務">Customer data · Finance</text>
+<text x="265" y="359" text-anchor="middle" font-size="16" font-weight="600" fill="#F5F1E8" data-en="Email · Files" data-zh="郵件 · 檔案">Email · Files</text>
+<text class="d-cap" x="20" y="414" data-en="Adopted team by team. Scopes unknown." data-zh="各團隊自己導入，權限範圍沒人知道。">Adopted team by team. Scopes unknown.</text>
+<!-- CENTER ARROW -->
+<line x1="432" y1="216" x2="600" y2="216" stroke="#964628" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="446" y="158" width="140" height="34" rx="17" fill="#964628"/>
+<text x="516" y="181" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff" data-en="7-DAY CHECKUP" data-zh="7 天健檢">7-DAY CHECKUP</text>
+<!-- AFTER -->
+<text class="d-title" x="648" y="34" data-en="AFTER 7 DAYS" data-zh="7 天之後">AFTER 7 DAYS</text>
+<g fill="#fff" stroke="#D4CCBC">
+<rect x="648" y="58" width="180" height="42" rx="12"/><rect x="648" y="128" width="180" height="42" rx="12"/>
+<rect x="648" y="198" width="180" height="42" rx="12"/><rect x="648" y="268" width="180" height="42" rx="12"/>
+<rect x="1004" y="58" width="156" height="42" rx="12"/><rect x="1004" y="128" width="156" height="42" rx="12"/>
+<rect x="1004" y="198" width="156" height="42" rx="12"/><rect x="1004" y="268" width="156" height="42" rx="12"/>
+</g>
+<g class="d-pill" text-anchor="middle">
+<text x="738" y="85" data-en="CRM connector" data-zh="CRM 連接器">CRM connector</text>
+<text x="738" y="155" data-en="Docs assistant" data-zh="文件助理">Docs assistant</text>
+<text x="738" y="225" data-en="Support copilot" data-zh="客服助理">Support copilot</text>
+<text x="738" y="295" data-en="Meeting notes" data-zh="會議紀錄">Meeting notes</text>
+<text x="1082" y="85" data-en="Customer records" data-zh="客戶紀錄">Customer records</text>
+<text x="1082" y="155" data-en="Shared drive" data-zh="共用雲端">Shared drive</text>
+<text x="1082" y="225" data-en="Tickets" data-zh="客服工單">Tickets</text>
+<text x="1082" y="295" data-en="Calendar" data-zh="行事曆">Calendar</text>
+</g>
+<g stroke-width="3.5">
+<line x1="828" y1="79" x2="1004" y2="79" stroke="#B3402A"/>
+<line x1="828" y1="149" x2="1004" y2="149" stroke="#C08A2D"/>
+<line x1="828" y1="219" x2="1004" y2="219" stroke="#C08A2D"/>
+<line x1="828" y1="289" x2="1004" y2="289" stroke="#3E7A4E"/>
+</g>
+<g text-anchor="middle">
+<rect x="866" y="66" width="100" height="26" rx="13" fill="#F5F1E8" stroke="#B3402A"/><text class="d-owner" x="916" y="83" data-en="Owner: IT" data-zh="負責：IT">Owner: IT</text>
+<rect x="866" y="136" width="100" height="26" rx="13" fill="#F5F1E8" stroke="#C08A2D"/><text class="d-owner" x="916" y="153" data-en="Owner: Ops" data-zh="負責：營運">Owner: Ops</text>
+<rect x="852" y="206" width="128" height="26" rx="13" fill="#F5F1E8" stroke="#C08A2D"/><text class="d-owner" x="916" y="223" data-en="Owner: Support" data-zh="負責：客服">Owner: Support</text>
+<rect x="872" y="276" width="88" height="26" rx="13" fill="#F5F1E8" stroke="#3E7A4E"/><text class="d-owner" x="916" y="293" data-en="Owner: EA" data-zh="負責：助理">Owner: EA</text>
+</g>
+<text x="648" y="352" font-size="15.5" font-weight="650" fill="#964628" data-en="→ Top 1 automation blueprint included" data-zh="→ 附第一優先自動化藍圖">→ Top 1 automation blueprint included</text>
+<text class="d-cap" x="648" y="414" data-en="One-page permission map. Every link rated and owned." data-zh="一頁權限地圖，每條連線都評級、都有負責人。">One-page permission map. Every link rated and owned.</text>
+<!-- LEGEND -->
+<g class="d-legend">
+<circle cx="352" cy="456" r="6" fill="#B3402A"/><text x="366" y="461" data-en="Red — fix now" data-zh="紅 — 立即修">Red — fix now</text>
+<circle cx="512" cy="456" r="6" fill="#C08A2D"/><text x="526" y="461" data-en="Yellow — review" data-zh="黃 — 需檢視">Yellow — review</text>
+<circle cx="682" cy="456" r="6" fill="#3E7A4E"/><text x="696" y="461" data-en="Green — acceptable" data-zh="綠 — 可接受">Green — acceptable</text>
+</g>
+</svg></div>
+</div></header>
 
 <section id="checkup"><div class="wrap">
-<div class="sec-head"><span class="mono">01 — <span data-en="Flagship" data-zh="旗艦服務">Flagship</span></span>
-<h2 data-en="AI &amp; MCP Readiness + Data-Leak Checkup" data-zh="AI 與 MCP 就緒度＋資料外洩健檢">AI &amp; MCP Readiness + Data-Leak Checkup</h2></div>
-<div class="cols"><div class="left">
-<h3 data-en="Which AI tools can see our customer data — and who approved each one?" data-zh="哪些 AI 工具看得到我們的客戶資料？又是誰核准的？">Which AI tools can see our customer data — and who approved each one?</h3>
-<p data-en="Most companies cannot answer that today. Tools were adopted one team at a time; connectors and OAuth scopes accumulated quietly. The checkup makes the picture visible, in one week, without touching production." data-zh="多數公司今天答不出來。工具是一個團隊一個團隊導入的，連接器與 OAuth 權限在不知不覺中累積。健檢在一週內讓全貌變得可見，且不碰正式環境。">Most companies cannot answer that today. Tools were adopted one team at a time; connectors and OAuth scopes accumulated quietly. The checkup makes the picture visible, in one week, without touching production.</p>
-</div><div class="right"><div class="list">
-<div class="list-item"><span class="no">01</span><h3 data-en="Inventory" data-zh="盤點">Inventory</h3><p data-en="AI tools, shadow AI, MCP servers, connectors and OAuth scopes — read-only, you control the screen." data-zh="AI 工具、影子 AI、MCP 伺服器、連接器與 OAuth 權限 — 唯讀盤點，畫面由你控制。">AI tools, shadow AI, MCP servers, connectors and OAuth scopes — read-only, you control the screen.</p><span class="arrow">→</span></div>
-<div class="list-item"><span class="no">02</span><h3 data-en="Permission map" data-zh="權限地圖">Permission map</h3><p data-en="One page: tool → data it can reach → risk level → owner. Red, yellow, green." data-zh="一頁看懂：工具 → 可存取資料 → 風險等級 → 負責人。紅、黃、綠。">One page: tool → data it can reach → risk level → owner. Red, yellow, green.</p><span class="arrow">→</span></div>
-<div class="list-item"><span class="no">03</span><h3 data-en="Top 1 blueprint" data-zh="首要藍圖">Top 1 blueprint</h3><p data-en="The single highest-value automation to build next, scoped and sequenced." data-zh="下一個最值得做的自動化，範圍與順序都定義好。">The single highest-value automation to build next, scoped and sequenced.</p><span class="arrow">→</span></div>
-</div></div></div></div></section>
-
-<section><div class="wrap">
-<div class="sec-head"><span class="mono">02 — <span data-en="Sample" data-zh="範例">Sample</span></span>
-<h2 data-en="What the permission map looks like" data-zh="權限地圖長這樣">What the permission map looks like</h2></div>
-<div class="table-wrap"><table>
-<caption class="mono muted" data-en="Sample / illustrative — not a client result" data-zh="範例／示意 — 非客戶成果">Sample / illustrative — not a client result</caption>
-<thead><tr><th data-en="Tool" data-zh="工具">Tool</th><th data-en="Can access" data-zh="可存取">Can access</th><th data-en="Risk" data-zh="風險">Risk</th><th data-en="Finding" data-zh="發現">Finding</th></tr></thead>
-<tbody>
-<tr><td>CRM connector</td><td data-en="All customer records, export" data-zh="全部客戶紀錄、可匯出">All customer records, export</td><td><span class="dot r"></span><span data-en="High" data-zh="高">High</span></td><td data-en="Scope wider than the use case; no named owner." data-zh="權限範圍大於實際用途；無明確負責人。">Scope wider than the use case; no named owner.</td></tr>
-<tr><td>Docs assistant</td><td data-en="Shared drive, read" data-zh="共用雲端硬碟、唯讀">Shared drive, read</td><td><span class="dot y"></span><span data-en="Medium" data-zh="中">Medium</span></td><td data-en="Includes HR folder by inheritance." data-zh="因權限繼承包含人資資料夾。">Includes HR folder by inheritance.</td></tr>
-<tr><td>Support copilot</td><td data-en="Tickets, read/write" data-zh="客服工單、讀寫">Tickets, read/write</td><td><span class="dot y"></span><span data-en="Medium" data-zh="中">Medium</span></td><td data-en="Write access unused; recommend read-only." data-zh="寫入權限未使用；建議改唯讀。">Write access unused; recommend read-only.</td></tr>
-<tr><td>Meeting notes</td><td data-en="Calendar titles only" data-zh="僅行事曆標題">Calendar titles only</td><td><span class="dot g"></span><span data-en="Low" data-zh="低">Low</span></td><td data-en="Scoped correctly, owner named." data-zh="範圍正確，負責人明確。">Scoped correctly, owner named.</td></tr>
-</tbody></table></div>
-<p class="sample-note" data-en="Illustrative data from our own self-audit format. Your report covers your actual tools, with evidence for every line." data-zh="示意資料，取自我們自評報告的格式。你的報告涵蓋你的實際工具，每一列都有證據。">Illustrative data from our own self-audit format. Your report covers your actual tools, with evidence for every line.</p>
-</div></section>
-
-<section id="process"><div class="wrap">
-<div class="sec-head"><span class="mono">03 — <span data-en="Process" data-zh="流程">Process</span></span>
-<h2 data-en="Seven days, about ninety minutes of your time" data-zh="七天，你只需投入約九十分鐘">Seven days, about ninety minutes of your time</h2></div>
-<div class="list">
-<div class="list-item"><span class="no">01</span><h3>Intake</h3><p data-en="A short form: tools in use, who owns them, where customer data lives. No passwords, ever." data-zh="簡短表單：使用中的工具、負責人、客戶資料位置。絕不要求密碼。">A short form: tools in use, who owns them, where customer data lives. No passwords, ever.</p><span class="arrow">→</span></div>
-<div class="list-item"><span class="no">02</span><h3 data-en="Guided review" data-zh="引導檢視">Guided review</h3><p data-en="One screen-share session. You drive; we read scopes and settings together, read-only." data-zh="一次螢幕分享。你操作，我們一起唯讀檢視權限與設定。">One screen-share session. You drive; we read scopes and settings together, read-only.</p><span class="arrow">→</span></div>
-<div class="list-item"><span class="no">03</span><h3 data-en="Report" data-zh="報告">Report</h3><p data-en="Permission map, findings with evidence, and the Top 1 automation blueprint — within seven days of kickoff." data-zh="權限地圖、附證據的發現、首要自動化藍圖 — 啟動後七天內交付。">Permission map, findings with evidence, and the Top 1 automation blueprint — within seven days of kickoff.</p><span class="arrow">→</span></div>
+<div class="sec-head"><span class="mono" data-en="01 — What you get" data-zh="01 — 你會拿到什麼">01 — What you get</span>
+<h2 data-en="Four things, delivered as one report" data-zh="四樣東西，一份報告交付">Four things, delivered as one report</h2></div>
+<div class="cards">
+<article class="card"><span class="no">01</span>
+<svg width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="#1E3328" stroke-width="2"><rect x="1" y="6" width="16" height="10" rx="3"/><rect x="1" y="24" width="16" height="10" rx="3"/><rect x="35" y="6" width="16" height="10" rx="3"/><rect x="35" y="24" width="16" height="10" rx="3"/><path d="M17 11h18" stroke="#B3402A" stroke-width="3"/><path d="M17 29h18" stroke="#3E7A4E" stroke-width="3"/></svg>
+<h3 data-en="One-page permission map" data-zh="一頁權限地圖">One-page permission map</h3>
+<p data-en="Every AI tool and connector, the data each one can reach, red/yellow/green, with a named owner." data-zh="每個 AI 工具與連接器、各自能碰到的資料、紅黃綠評級，附負責人。">Every AI tool and connector, the data each one can reach, red/yellow/green, with a named owner.</p></article>
+<article class="card"><span class="no">02</span>
+<svg width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="#1E3328" stroke-width="2"><rect x="8" y="2" width="30" height="36" rx="3"/><path d="M15 12h16M15 19h16M15 26h10"/><circle cx="38" cy="30" r="8" fill="#F5F1E8"/><path d="M44 36l6 6" stroke="#964628" stroke-width="3"/></svg>
+<h3 data-en="Findings with evidence" data-zh="附證據的發現">Findings with evidence</h3>
+<p data-en="Each risk backed by what we actually saw in your settings — scopes, grants, owners. No guesswork." data-zh="每個風險都有實際看到的設定證據——權限範圍、授權、負責人，不靠猜測。">Each risk backed by what we actually saw in your settings — scopes, grants, owners. No guesswork.</p></article>
+<article class="card"><span class="no">03</span>
+<svg width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="#1E3328" stroke-width="2"><path d="M14 8h30M14 20h30M14 32h30"/><circle cx="6" cy="8" r="3.5" fill="#B3402A" stroke="none"/><circle cx="6" cy="20" r="3.5" fill="#C08A2D" stroke="none"/><circle cx="6" cy="32" r="3.5" fill="#3E7A4E" stroke="none"/></svg>
+<h3 data-en="Prioritised fix list" data-zh="優先修復清單">Prioritised fix list</h3>
+<p data-en="What to fix first, who owns it, and roughly how much effort each fix takes." data-zh="先修什麼、誰負責、大概要花多少力氣，一目了然。">What to fix first, who owns it, and roughly how much effort each fix takes.</p></article>
+<article class="card"><span class="no">04</span>
+<svg width="52" height="40" viewBox="0 0 52 40" fill="none" stroke="#1E3328" stroke-width="2"><rect x="1" y="14" width="14" height="12" rx="3"/><rect x="19" y="14" width="14" height="12" rx="3"/><rect x="37" y="14" width="14" height="12" rx="3"/><path d="M15 20h4M33 20h4" stroke="#964628" stroke-width="3"/><path d="M26 2v8M22 6l4 4 4-4" stroke="#964628"/></svg>
+<h3 data-en="Top 1 automation blueprint" data-zh="第一優先自動化藍圖">Top 1 automation blueprint</h3>
+<p data-en="The single highest-value automation to build next, scoped and sequenced so you can start." data-zh="最值得先做的那一個自動化，範圍與順序都幫你排好，可以直接開工。">The single highest-value automation to build next, scoped and sequenced so you can start.</p></article>
 </div></div></section>
 
-<section><div class="wrap">
-<div class="sec-head"><span class="mono">04 — <span data-en="Pricing" data-zh="定價">Pricing</span></span>
+<section id="process"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="02 — How it works" data-zh="02 — 流程">02 — How it works</span>
+<h2 data-en="Seven days, about ninety minutes of your time" data-zh="七天，你只要花大約九十分鐘">Seven days, about ninety minutes of your time</h2></div>
+<div class="timeline">
+<div class="tl-seg tl-1"><span class="days" data-en="Days 1–2" data-zh="第 1–2 天">Days 1–2</span>
+<h3 data-en="Guided inventory" data-zh="引導式盤點">Guided inventory</h3>
+<p data-en="One screen-share, ≈45 min. You drive; we list tools, connectors and scopes together, read-only." data-zh="一次畫面分享，約 45 分鐘。你操作，我們一起唯讀盤點工具、連接器與權限。">One screen-share, ≈45 min. You drive; we list tools, connectors and scopes together, read-only.</p></div>
+<div class="tl-seg tl-2"><span class="days" data-en="Days 3–5" data-zh="第 3–5 天">Days 3–5</span>
+<h3 data-en="We map and verify" data-zh="我們繪圖與查證">We map and verify</h3>
+<p data-en="We turn the inventory into the permission map and check every finding against evidence." data-zh="我們把盤點結果畫成權限地圖，逐項核對證據。">We turn the inventory into the permission map and check every finding against evidence.</p></div>
+<div class="tl-seg tl-3"><span class="days" data-en="Day 6" data-zh="第 6 天">Day 6</span>
+<h3 data-en="Risk rating" data-zh="風險評級">Risk rating</h3>
+<p data-en="Red, yellow, green — with owners and the fix order." data-zh="紅黃綠評級，附負責人與修復順序。">Red, yellow, green — with owners and the fix order.</p></div>
+<div class="tl-seg tl-4"><span class="days" data-en="Day 7" data-zh="第 7 天">Day 7</span>
+<h3 data-en="Delivery call" data-zh="交付會議">Delivery call</h3>
+<p data-en="≈45 min walkthrough plus the full report. You leave knowing exactly what to do next." data-zh="約 45 分鐘導覽加完整報告，你清楚知道下一步做什麼。">≈45 min walkthrough plus the full report. You leave knowing exactly what to do next.</p></div>
+</div>
+<p class="callout" data-en="Your total time ≈ <b>90 minutes</b>. Read-only review — <b>no passwords, no admin access, no private keys</b>, ever. We never touch production." data-zh="你的總時間約 <b>90 分鐘</b>。唯讀檢視——<b>絕不索取密碼、管理員權限或私鑰</b>，也不碰正式環境。">Your total time ≈ <b>90 minutes</b>. Read-only review — <b>no passwords, no admin access, no private keys</b>, ever. We never touch production.</p>
+</div></section>
+
+<section id="sample"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="03 — Sample" data-zh="03 — 範例">03 — Sample</span>
+<h2 data-en="What the permission map looks like" data-zh="權限地圖長這樣">What the permission map looks like</h2></div>
+<div class="heat-wrap"><div class="heat">
+<div class="hh" data-en="Tool ↓ · Data →" data-zh="工具 ↓ · 資料 →">Tool ↓ · Data →</div>
+<div class="hh" data-en="Customer data" data-zh="客戶資料">Customer data</div>
+<div class="hh" data-en="Finance" data-zh="財務">Finance</div>
+<div class="hh" data-en="Email" data-zh="郵件">Email</div>
+<div class="hh" data-en="Internal docs" data-zh="內部文件">Internal docs</div>
+
+<div class="tool" data-en="CRM connector" data-zh="CRM 連接器">CRM connector</div>
+<div class="cell r"><span class="dot"></span><span data-en="All records + export · IT" data-zh="全部紀錄＋匯出 · IT">All records + export · IT</span></div>
+<div class="cell y"><span class="dot"></span><span data-en="Invoices, read · IT" data-zh="發票唯讀 · IT">Invoices, read · IT</span></div>
+<div class="cell n">—</div>
+<div class="cell y"><span class="dot"></span><span data-en="Shared folders · Ops" data-zh="共用資料夾 · 營運">Shared folders · Ops</span></div>
+
+<div class="tool" data-en="Docs assistant" data-zh="文件助理">Docs assistant</div>
+<div class="cell y"><span class="dot"></span><span data-en="Proposals · Ops" data-zh="提案文件 · 營運">Proposals · Ops</span></div>
+<div class="cell n">—</div>
+<div class="cell y"><span class="dot"></span><span data-en="Inbox summaries · Ops" data-zh="信箱摘要 · 營運">Inbox summaries · Ops</span></div>
+<div class="cell r"><span class="dot"></span><span data-en="Incl. HR folder · Ops" data-zh="含人資資料夾 · 營運">Incl. HR folder · Ops</span></div>
+
+<div class="tool" data-en="Support copilot" data-zh="客服助理">Support copilot</div>
+<div class="cell y"><span class="dot"></span><span data-en="Tickets read/write · Support" data-zh="工單讀寫 · 客服">Tickets read/write · Support</span></div>
+<div class="cell n">—</div>
+<div class="cell g"><span class="dot"></span><span data-en="Drafts only · Support" data-zh="僅草稿 · 客服">Drafts only · Support</span></div>
+<div class="cell g"><span class="dot"></span><span data-en="Help centre · Support" data-zh="說明中心 · 客服">Help centre · Support</span></div>
+
+<div class="tool" data-en="Meeting notes" data-zh="會議紀錄">Meeting notes</div>
+<div class="cell n">—</div>
+<div class="cell n">—</div>
+<div class="cell g"><span class="dot"></span><span data-en="Invites only · EA" data-zh="僅邀請 · 助理">Invites only · EA</span></div>
+<div class="cell g"><span class="dot"></span><span data-en="Own notes · EA" data-zh="自己的紀錄 · 助理">Own notes · EA</span></div>
+</div></div>
+<div class="legend">
+<span><span class="dot" style="background:var(--red)"></span><span data-en="Red — fix now" data-zh="紅 — 立即修">Red — fix now</span></span>
+<span><span class="dot" style="background:var(--amber)"></span><span data-en="Yellow — review" data-zh="黃 — 需檢視">Yellow — review</span></span>
+<span><span class="dot" style="background:var(--green)"></span><span data-en="Green — acceptable" data-zh="綠 — 可接受">Green — acceptable</span></span>
+<span class="muted" data-en="— no access" data-zh="— 無存取">— no access</span>
+</div>
+<ul class="findings">
+<li data-en="<b>CRM connector</b> — export scope is wider than the use case, and no owner was named before the checkup." data-zh="<b>CRM 連接器</b>——匯出權限比實際需求大，健檢前也沒人負責。"><b>CRM connector</b> — export scope is wider than the use case, and no owner was named before the checkup.</li>
+<li data-en="<b>Docs assistant</b> — the HR folder is reachable by inheritance from a shared drive." data-zh="<b>文件助理</b>——人資資料夾因共用雲端繼承權限而被存取得到。"><b>Docs assistant</b> — the HR folder is reachable by inheritance from a shared drive.</li>
+<li data-en="<b>Support copilot</b> — write access is unused; read-only would do the same job." data-zh="<b>客服助理</b>——寫入權限沒在用，唯讀就夠了。"><b>Support copilot</b> — write access is unused; read-only would do the same job.</li>
+</ul>
+<p class="sample-note" data-en="Sample / illustrative — not a client result. Your map covers your actual tools, with evidence for every line." data-zh="範例示意，非客戶成果。你的地圖會涵蓋你實際的工具，每一行都有證據。">Sample / illustrative — not a client result. Your map covers your actual tools, with evidence for every line.</p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="04 — Pricing" data-zh="04 — 價格">04 — Pricing</span>
 <h2 data-en="Fixed scope, fixed price" data-zh="固定範圍，固定價格">Fixed scope, fixed price</h2></div>
-<div class="price-grid"><div class="price-main">
+<div class="price-grid">
+<div class="price-main">
 <p class="mono terra" data-en="Founding rate — first 3 clients" data-zh="創始價 — 前三家客戶">Founding rate — first 3 clients</p>
 <p class="price" style="margin-top:14px">US$599<span class="was">US$899</span></p>
-<p class="terms" data-en="One checkup, delivered in seven days. If we miss the agreed delivery, you are refunded in full." data-zh="一次健檢，七天交付。若未如約交付，全額退款。">One checkup, delivered in seven days. If we miss the agreed delivery, you are refunded in full.</p>
-<div class="cta-row"><a class="cta" href="#contact" data-en="Book a discovery call →" data-zh="預約探索通話 →">Book a discovery call →</a></div>
-</div><div class="price-side"><ul class="terms" style="margin-top:0">
-<li data-en="100% prepaid before kickoff" data-zh="啟動前 100% 預付">100% prepaid before kickoff</li>
-<li data-en="Full refund if the agreed report is not delivered within 7 days" data-zh="約定報告未於 7 天內交付，全額退款">Full refund if the agreed report is not delivered within 7 days</li>
-<li data-en="Read-only review — no production passwords, no private keys" data-zh="唯讀檢視 — 不要求正式環境密碼或私鑰">Read-only review — no production passwords, no private keys</li>
+<p class="muted" style="margin-top:16px;max-width:34em" data-en="One checkup, delivered in seven days. If we miss the agreed delivery, you are refunded in full." data-zh="一次健檢，七天交付。若未如期交付，全額退款。">One checkup, delivered in seven days. If we miss the agreed delivery, you are refunded in full.</p>
+<div class="cta-row"><a class="btn" href="#contact" data-en="Start the 7-day checkup →" data-zh="開始 7 天健檢 →">Start the 7-day checkup →</a></div>
+</div>
+<div class="price-side"><ul class="terms">
+<li data-en="100% prepaid before kickoff" data-zh="開工前 100% 預付">100% prepaid before kickoff</li>
+<li data-en="Full refund if the agreed report is not delivered within 7 days" data-zh="7 天內未交付約定報告，全額退款">Full refund if the agreed report is not delivered within 7 days</li>
+<li data-en="Read-only review — no production passwords, no private keys" data-zh="唯讀檢視——不索取正式環境密碼或私鑰">Read-only review — no production passwords, no private keys</li>
 <li data-en="Remote delivery, worldwide; English or Traditional Chinese" data-zh="全球遠端交付；英文或繁體中文">Remote delivery, worldwide; English or Traditional Chinese</li>
-</ul></div></div></div></section>
+<li data-en="Built for companies of roughly 10–200 people" data-zh="適合約 10–200 人的公司">Built for companies of roughly 10–200 people</li>
+</ul></div>
+</div></div></section>
 
-<section><div class="wrap">
-<div class="sec-head"><span class="mono">05 — FAQ</span>
-<h2 data-en="Questions, answered plainly" data-zh="常見問題，直接回答">Questions, answered plainly</h2></div>
-<details><summary data-en="Do you need our passwords or admin access?" data-zh="你們需要我們的密碼或管理員權限嗎？">Do you need our passwords or admin access?</summary>
-<p data-en="No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens." data-zh="不需要。引導檢視時由你控制畫面，我們一起讀設定。我們絕不要求密碼、私鑰或權杖。">No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens.</p></details>
-<details><summary data-en="Who is this for?" data-zh="適合什麼樣的公司？">Who is this for?</summary>
-<p data-en="Companies of roughly 10–200 people that have adopted AI tools team by team and want one clear picture of data access before it becomes a problem." data-zh="約 10–200 人、已逐步導入 AI 工具的公司，希望在問題發生前先看清資料存取全貌。">Companies of roughly 10–200 people that have adopted AI tools team by team and want one clear picture of data access before it becomes a problem.</p></details>
-<details><summary data-en="What do we receive, exactly?" data-zh="我們實際會收到什麼？">What do we receive, exactly?</summary>
-<p data-en="A one-page permission/risk map, findings with evidence, a prioritised fix list, and one scoped automation blueprint. Delivered within seven days of kickoff." data-zh="一頁權限／風險地圖、附證據的發現、優先修復清單，以及一份範圍明確的自動化藍圖。啟動後七天內交付。">A one-page permission/risk map, findings with evidence, a prioritised fix list, and one scoped automation blueprint. Delivered within seven days of kickoff.</p></details>
+<section id="faq"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="05 — FAQ" data-zh="05 — 常見問題">05 — FAQ</span>
+<h2 data-en="Questions, answered plainly" data-zh="問題，直接回答">Questions, answered plainly</h2></div>
+<details><summary data-en="Do you need our passwords or admin access?" data-zh="需要我們的密碼或管理員權限嗎？">Do you need our passwords or admin access?</summary>
+<p data-en="No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens." data-zh="不需要。你操作畫面，我們一起看設定。我們絕不索取密碼、私鑰或 token。">No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens.</p></details>
+<details><summary data-en="What is MCP, in plain words?" data-zh="用白話說，MCP 是什麼？">What is MCP, in plain words?</summary>
+<p data-en="MCP is a standard way for AI tools to connect to your other software — your CRM, files, or database. Each connection is a door into company data. We list every door, then show exactly what is behind each one." data-zh="MCP 是 AI 工具連接你其他軟體的標準方式——CRM、檔案、資料庫。每個連接都是一扇通往公司資料的門。我們把每扇門列出來，再告訴你門後是什麼。">MCP is a standard way for AI tools to connect to your other software — your CRM, files, or database. Each connection is a door into company data. We list every door, then show exactly what is behind each one.</p></details>
+<details><summary data-en="Who is this for?" data-zh="適合誰？">Who is this for?</summary>
+<p data-en="Companies of roughly 10–200 people that have adopted AI tools team by team and want one clear picture of data access before it becomes a problem." data-zh="約 10–200 人、各團隊自行導入 AI 工具的公司——想在問題發生前，先看清資料存取的全貌。">Companies of roughly 10–200 people that have adopted AI tools team by team and want one clear picture of data access before it becomes a problem.</p></details>
+<details><summary data-en="What do we receive, exactly?" data-zh="我們實際會拿到什麼？">What do we receive, exactly?</summary>
+<p data-en="A one-page permission map, findings with evidence, a prioritised fix list, and one scoped automation blueprint — delivered within seven days of kickoff, with a walkthrough call." data-zh="一頁權限地圖、附證據的發現、優先修復清單，與一份自動化藍圖——開工後七天內交付，附導覽會議。">A one-page permission map, findings with evidence, a prioritised fix list, and one scoped automation blueprint — delivered within seven days of kickoff, with a walkthrough call.</p></details>
 <details><summary data-en="What happens after the checkup?" data-zh="健檢之後呢？">What happens after the checkup?</summary>
-<p data-en="You can fix items yourselves with the report, or ask us to run a pilot. The checkup stands on its own — no obligation to continue." data-zh="你可以依報告自行修復，或請我們進行試點專案。健檢本身完整獨立，沒有後續義務。">You can fix items yourselves with the report, or ask us to run a pilot. The checkup stands on its own — no obligation to continue.</p></details>
+<p data-en="You can fix items yourselves with the report, or ask us to run a pilot. The checkup stands on its own — no obligation to continue." data-zh="你可以照報告自己修，也可以請我們做 pilot。健檢本身完整獨立，沒有後續義務。">You can fix items yourselves with the report, or ask us to run a pilot. The checkup stands on its own — no obligation to continue.</p></details>
 </div></section>
 
 <section id="studio"><div class="wrap">
-<div class="sec-head"><span class="mono">06 — <span data-en="Studio" data-zh="工作室">Studio</span></span>
-<h2 data-en="A small studio, deliberately" data-zh="一間刻意保持小的工作室">A small studio, deliberately</h2></div>
+<div class="sec-head"><span class="mono" data-en="06 — Studio" data-zh="06 — 工作室">06 — Studio</span>
+<h2 data-en="A small studio, deliberately" data-zh="小工作室，是刻意的">A small studio, deliberately</h2></div>
 <div class="cols"><div class="left">
-<p data-en="lwbro studio is an independent creative technology studio based in Taipei, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves." data-zh="lwbro studio 是位於台北、服務全球的獨立創意科技工作室。企業方案與消費者 App 分開經營，讓每一條線都得到應有的專注。">lwbro studio is an independent creative technology studio based in Taipei, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves.</p>
-<p data-en="Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust." data-zh="半導體研究與專案管理背景；現在把同樣的嚴謹用在企業能信任的 AI 系統上。">Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust.</p>
-</div><div class="right"><div class="placeholder"><span class="mono">Preview Kurt Chiang — semiconductor research & project management background, building AI systems and products.</span>
-<span data-en="Founder photo and short credentials to be added here." data-zh="創辦人照片與簡短資歷將放在這裡。">Founder photo and short credentials to be added here.</span></div></div></div>
+<p data-en="lwbro studio is an independent creative technology studio based in Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves." data-zh="lwbro studio 是以台灣為據點、服務全球的獨立創意科技工作室。企業方案與消費者 App 是兩條分開的線，各自得到應有的專注。">lwbro studio is an independent creative technology studio based in Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves.</p>
+</div><div class="right">
+<p data-en="Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust." data-zh="半導體研究與專案管理背景；現在把同樣的嚴謹，用在企業能信任的 AI 系統上。">Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust.</p>
+</div></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-<div class="sec-head"><span class="mono">07 — <span data-en="Contact" data-zh="聯絡">Contact</span></span>
+<div class="sec-head"><span class="mono" data-en="07 — Contact" data-zh="07 — 聯絡">07 — Contact</span>
 <h2 data-en="Start with a short conversation" data-zh="從一次簡短對話開始">Start with a short conversation</h2></div>
 <div class="cols"><div class="left">
 <p data-en="Tell us which AI tools your teams use today. We will reply with whether the checkup fits, and what the seven days would look like for you." data-zh="告訴我們你的團隊現在用哪些 AI 工具。我們會回覆健檢是否適合，以及這七天對你會是什麼樣子。">Tell us which AI tools your teams use today. We will reply with whether the checkup fits, and what the seven days would look like for you.</p>
-<div class="cta-row"><a class="cta" href="#contact" data-en="Book a discovery call →" data-zh="預約探索通話 →">Book a discovery call →</a></div>
-</div><div class="right"><div class="placeholder"><span class="mono">Preview hello@lwbro.studio</span>
-<span data-en="Booking link / contact form to be connected here. This preview does not send anything." data-zh="預約連結／聯絡表單將接在這裡。此預覽不會送出任何資料。">Booking link / contact form to be connected here. This preview does not send anything.</span></div></div></div>
+<div class="cta-row"><a class="btn" href="mailto:hello@lwbro.studio?subject=AI%20Checkup%20—%20discovery%20call" data-en="Email us to start →" data-zh="寫信給我們開始 →">Email us to start →</a></div>
+</div><div class="right">
+<p class="mono terra">hello@lwbro.studio</p>
+<p style="margin-top:14px" data-en="Founding rate US$599 for the first three clients. Delivered in 7 days, or refunded in full." data-zh="前三家客戶創始價 US$599。7 天交付，否則全額退款。">Founding rate US$599 for the first three clients. Delivered in 7 days, or refunded in full.</p>
+</div></div>
 </div></section>
 
 <footer><div class="wrap"><div class="cols">
@@ -173,10 +336,10 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <p style="margin-top:16px" data-en="Enterprise Solutions — AI systems companies can trust, built with intention." data-zh="企業方案 — 打造企業能信任的 AI 系統，有意圖地完成。">Enterprise Solutions — AI systems companies can trust, built with intention.</p></div>
 <div class="right">
 <p><a href="#checkup" data-en="AI Checkup →" data-zh="AI 健檢 →">AI Checkup →</a></p>
-<p style="margin-top:10px"><a href="apps-preview.html" data-en="Consumer Apps ↗" data-zh="消費者 App ↗">Consumer Apps ↗</a></p>
-<p style="margin-top:10px">Preview lwbro studio · Taichung, Taiwan · hello@lwbro.studio</p>
+<p style="margin-top:10px"><a href="https://lwbroo.github.io/" data-en="Consumer Apps ↗" data-zh="消費者 App ↗">Consumer Apps ↗</a></p>
+<p style="margin-top:10px">lwbro studio · Taiwan · hello@lwbro.studio</p>
 </div></div>
-<div class="foot-bottom"><span>© lwbro studio</span><span data-en="Taipei → Worldwide" data-zh="台北 → 全球">Taipei → Worldwide</span></div>
+<div class="foot-bottom"><span>© lwbro studio</span><span data-en="Taiwan → Worldwide" data-zh="台灣 → 全球">Taiwan → Worldwide</span></div>
 </div></footer>
 <script>
 function setLang(l){document.documentElement.lang=(l==='zh')?'zh-Hant':'en';
