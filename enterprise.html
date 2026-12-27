@@ -88,10 +88,25 @@ details[open] summary::after{content:"–"}details p{margin-top:14px;color:var(-
 footer{background:var(--deep);color:var(--paper);padding:72px 0 48px}
 footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .mono{color:#E0A583}
 .foot-bottom{margin-top:64px;padding-top:24px;border-top:1px solid rgba(245,241,232,.18);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(245,241,232,.6);font-size:13.5px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.timeline{flex-direction:column}}
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+.check-item{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:rgba(255,255,255,.35)}
+.check-item .tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--forest);color:var(--paper);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:2px}
+.check-item h3{font-size:16px}.check-item p{color:var(--muted);font-size:14.5px;margin-top:3px}
+.use-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.use-step{border-top:3px solid var(--terra);padding-top:20px}
+.use-step .when{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);font-weight:600}
+.use-step h3{margin:10px 0 8px}.use-step p{color:var(--muted);font-size:15px}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fit{border:1px solid var(--rule);border-radius:18px;padding:28px;background:rgba(255,255,255,.35)}
+.fit h3{margin-bottom:16px}
+.fit li{list-style:none;padding:9px 0;border-top:1px solid var(--rule);font-size:15.5px;color:var(--muted);display:flex;gap:12px}
+.fit li:first-of-type{border-top:none}
+.fit .mark{flex:0 0 auto;font-weight:700}
+.fit.yes .mark{color:var(--green)}.fit.no .mark{color:var(--red)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.timeline{flex-direction:column}.use-steps{grid-template-columns:1fr}}
 @media(max-width:820px){.sec-head .mono,.sec-head h2,.cols .left,.cols .right,.price-main,.price-side{grid-column:1/13}
 .price-side{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:28px}section{padding:64px 0}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.check-grid,.fit-grid{grid-template-columns:1fr}}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="#top">lwbro<span>.</span>studio</a>
 <div class="links"><a href="#checkup" data-en="AI Checkup" data-zh="AI 健檢">AI Checkup</a><a href="#process" data-en="Process" data-zh="流程">Process</a><a href="#pricing" data-en="Pricing" data-zh="價格">Pricing</a><a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a>
@@ -208,8 +223,41 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <p data-en="The single highest-value automation to build next, scoped and sequenced so you can start." data-zh="最值得先做的那一個自動化，範圍與順序都幫你排好，可以直接開工。">The single highest-value automation to build next, scoped and sequenced so you can start.</p></article>
 </div></div></section>
 
+
+<section id="benefits"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="02 — Benefits" data-zh="02 — 好處">02 — Benefits</span>
+<h2 data-en="What changes for you" data-zh="對你有什麼改變">What changes for you</h2></div>
+<div class="cards">
+<article class="card"><span class="no">→</span>
+<h3 data-en="Know your exposure" data-zh="看清你的曝險">Know your exposure</h3>
+<p data-en="One page answers the question customers and auditors ask: which AI tools can see our data, and who approved each one." data-zh="一頁回答客戶與稽核最常問的問題：哪些 AI 工具看得到我們的資料、誰核准的。">One page answers the question customers and auditors ask: which AI tools can see our data, and who approved each one.</p></article>
+<article class="card"><span class="no">→</span>
+<h3 data-en="Close leaks before incidents" data-zh="在出事前堵住外洩">Close leaks before incidents</h3>
+<p data-en="Over-wide export scopes, inherited HR folders, forgotten connectors — found and fixed while they are still just settings, not headlines." data-zh="過大的匯出權限、被繼承的人資資料夾、被遺忘的連接器——在它們還只是設定問題時就找出來修好。">Over-wide export scopes, inherited HR folders, forgotten connectors — found and fixed while they are still just settings, not headlines.</p></article>
+<article class="card"><span class="no">→</span>
+<h3 data-en="Every link has an owner" data-zh="每條連線都有負責人">Every link has an owner</h3>
+<p data-en="No more orphan tools nobody dares to touch. Each connection gets a named person who can say yes, no, or remove it." data-zh="不再有沒人敢碰的孤兒工具。每個連接都有具名負責人，能決定保留、調整或移除。">No more orphan tools nobody dares to touch. Each connection gets a named person who can say yes, no, or remove it.</p></article>
+<article class="card"><span class="no">→</span>
+<h3 data-en="Adopt AI faster, safely" data-zh="更快、更安全地導入 AI">Adopt AI faster, safely</h3>
+<p data-en="With the map in hand, new tools get approved in days instead of stalling in security review — and the Top 1 blueprint shows where automation pays first." data-zh="有了地圖，新工具幾天就能核准，不再卡在資安審查；Top 1 藍圖還指出自動化先做哪裡最划算。">With the map in hand, new tools get approved in days instead of stalling in security review — and the Top 1 blueprint shows where automation pays first.</p></article>
+</div></div></section>
+
+<section id="checks"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="03 — What we check" data-zh="03 — 我們檢查什麼">03 — What we check</span>
+<h2 data-en="Eight things, checked one by one" data-zh="八個面向，逐項檢查">Eight things, checked one by one</h2></div>
+<div class="check-grid">
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="AI tools in use, including shadow AI" data-zh="使用中的 AI 工具，含影子 AI">AI tools in use, including shadow AI</h3><p data-en="Official and unofficial tools your teams actually use, team by team." data-zh="各團隊實際在用的工具，正式與非正式都算。">Official and unofficial tools your teams actually use, team by team.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="MCP servers and connectors" data-zh="MCP 伺服器與連接器">MCP servers and connectors</h3><p data-en="Every bridge between AI tools and your CRM, files, or database." data-zh="AI 工具與你的 CRM、檔案、資料庫之間的每一座橋。">Every bridge between AI tools and your CRM, files, or database.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="OAuth scopes and grants" data-zh="OAuth 權限範圍與授權">OAuth scopes and grants</h3><p data-en="What each tool was actually granted — read, write, export — versus what it needs." data-zh="每個工具實際被授予什麼——讀、寫、匯出——對照它真正需要的。">What each tool was actually granted — read, write, export — versus what it needs.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="Which data each tool can reach" data-zh="每個工具能碰到哪些資料">Which data each tool can reach</h3><p data-en="Customer records, finance, email, internal docs — mapped link by link." data-zh="客戶紀錄、財務、郵件、內部文件——逐條連線對照。">Customer records, finance, email, internal docs — mapped link by link.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="Owners and approval" data-zh="負責人與核准">Owners and approval</h3><p data-en="Who approved each connection, who owns it now, and which ones nobody owns." data-zh="誰核准的、現在誰負責、哪些沒人負責。">Who approved each connection, who owns it now, and which ones nobody owns.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="Retention and training settings" data-zh="資料保留與訓練設定">Retention and training settings</h3><p data-en="How long vendors keep your data, and whether it trains their models." data-zh="廠商保留你的資料多久、會不會拿去訓練模型。">How long vendors keep your data, and whether it trains their models.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="Write and export permissions" data-zh="寫入與匯出權限">Write and export permissions</h3><p data-en="The dangerous ones: tools that can change or take data out, often unused." data-zh="最危險的那種：能修改或把資料帶出去的權限，常常根本沒在用。">The dangerous ones: tools that can change or take data out, often unused.</p></div></div>
+<div class="check-item"><span class="tick">✓</span><div><h3 data-en="Automation opportunities" data-zh="自動化機會">Automation opportunities</h3><p data-en="Where AI could save real hours next — the source of your Top 1 blueprint." data-zh="AI 下一步能真正省下工時的地方——Top 1 藍圖的來源。">Where AI could save real hours next — the source of your Top 1 blueprint.</p></div></div>
+</div></div></section>
+
 <section id="process"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="02 — How it works" data-zh="02 — 流程">02 — How it works</span>
+<div class="sec-head"><span class="mono" data-en="04 — How it works" data-zh="04 — 流程">04 — How it works</span>
 <h2 data-en="Seven days, about ninety minutes of your time" data-zh="七天，你只要花大約九十分鐘">Seven days, about ninety minutes of your time</h2></div>
 <div class="timeline">
 <div class="tl-seg tl-1"><span class="days" data-en="Days 1–2" data-zh="第 1–2 天">Days 1–2</span>
@@ -229,7 +277,7 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 </div></section>
 
 <section id="sample"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="03 — Sample" data-zh="03 — 範例">03 — Sample</span>
+<div class="sec-head"><span class="mono" data-en="05 — Sample" data-zh="05 — 範例">05 — Sample</span>
 <h2 data-en="What the permission map looks like" data-zh="權限地圖長這樣">What the permission map looks like</h2></div>
 <div class="heat-wrap"><div class="heat">
 <div class="hh" data-en="Tool ↓ · Data →" data-zh="工具 ↓ · 資料 →">Tool ↓ · Data →</div>
@@ -276,8 +324,39 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <p class="sample-note" data-en="Sample / illustrative — not a client result. Your map covers your actual tools, with evidence for every line." data-zh="範例示意，非客戶成果。你的地圖會涵蓋你實際的工具，每一行都有證據。">Sample / illustrative — not a client result. Your map covers your actual tools, with evidence for every line.</p>
 </div></section>
 
+
+<section id="guide"><div class="wrap">
+<div class="sec-head"><span class="mono" data-en="06 — Guideline" data-zh="06 — 使用指南">06 — Guideline</span>
+<h2 data-en="How to use your report" data-zh="報告怎麼用">How to use your report</h2></div>
+<div class="use-steps">
+<div class="use-step"><span class="when" data-en="Week 1" data-zh="第 1 週">Week 1</span>
+<h3 data-en="Fix the reds" data-zh="先修紅色">Fix the reds</h3>
+<p data-en="Work the fix list top-down: shrink export scopes, remove orphan connectors, name the missing owners. Most reds are settings changes, not projects." data-zh="照修復清單由上往下做：縮小匯出權限、移除孤兒連接器、補上負責人。多數紅色只是改設定，不是專案。">Work the fix list top-down: shrink export scopes, remove orphan connectors, name the missing owners. Most reds are settings changes, not projects.</p></div>
+<div class="use-step"><span class="when" data-en="Month 1" data-zh="第 1 個月">Month 1</span>
+<h3 data-en="Clear the yellows, start the blueprint" data-zh="清黃色，啟動藍圖">Clear the yellows, start the blueprint</h3>
+<p data-en="Review each yellow with its owner: keep, narrow, or remove. In parallel, scope the Top 1 automation — yourselves, or as a pilot with us." data-zh="逐項與負責人檢視黃色：保留、縮小或移除。同時把 Top 1 自動化定範圍——自己做，或與我們做 pilot。">Review each yellow with its owner: keep, narrow, or remove. In parallel, scope the Top 1 automation — yourselves, or as a pilot with us.</p></div>
+<div class="use-step"><span class="when" data-en="Every quarter" data-zh="每季">Every quarter</span>
+<h3 data-en="Re-check in an hour" data-zh="一小時複查">Re-check in an hour</h3>
+<p data-en="New tools arrive constantly. Use the map as your approval checklist, and re-run the inventory quarterly so the picture never goes stale." data-zh="新工具一直進來。把地圖當核准清單，每季重新盤點一次，畫面永遠不過期。">New tools arrive constantly. Use the map as your approval checklist, and re-run the inventory quarterly so the picture never goes stale.</p></div>
+</div>
+<div class="fit-grid" style="margin-top:48px">
+<div class="fit yes"><h3 data-en="A good fit if" data-zh="適合你，如果">A good fit if</h3><ul>
+<li><span class="mark">✓</span><span data-en="Your teams already use AI tools, but nobody has the full picture" data-zh="團隊已經在用 AI 工具，但沒人看得清全貌">Your teams already use AI tools, but nobody has the full picture</span></li>
+<li><span class="mark">✓</span><span data-en="Customers or partners ask how you govern AI access to their data" data-zh="客戶或夥伴會問你如何管理 AI 對其資料的存取">Customers or partners ask how you govern AI access to their data</span></li>
+<li><span class="mark">✓</span><span data-en="You want one clear next automation, not a 100-page strategy deck" data-zh="你想要一個清楚的下一步自動化，而不是一百頁策略簡報">You want one clear next automation, not a 100-page strategy deck</span></li>
+<li><span class="mark">✓</span><span data-en="You are roughly 10–200 people and can spare 90 minutes in a week" data-zh="公司約 10–200 人，一週內能撥出 90 分鐘">You are roughly 10–200 people and can spare 90 minutes in a week</span></li>
+</ul></div>
+<div class="fit no"><h3 data-en="Not a fit if" data-zh="不適合，如果">Not a fit if</h3><ul>
+<li><span class="mark">✕</span><span data-en="You need a formal compliance certification or legal opinion" data-zh="你需要正式合規認證或法律意見">You need a formal compliance certification or legal opinion</span></li>
+<li><span class="mark">✕</span><span data-en="You want us to monitor individual employees' AI conversations" data-zh="你想監控個別員工的 AI 對話">You want us to monitor individual employees' AI conversations</span></li>
+<li><span class="mark">✕</span><span data-en="You have not adopted any AI tools yet" data-zh="你還沒導入任何 AI 工具">You have not adopted any AI tools yet</span></li>
+<li><span class="mark">✕</span><span data-en="You need someone to hand over admin access or production passwords" data-zh="你需要有人交出管理員權限或正式環境密碼">You need someone to hand over admin access or production passwords</span></li>
+</ul></div>
+</div>
+</div></section>
+
 <section id="pricing"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="04 — Pricing" data-zh="04 — 價格">04 — Pricing</span>
+<div class="sec-head"><span class="mono" data-en="07 — Pricing" data-zh="07 — 價格">07 — Pricing</span>
 <h2 data-en="Fixed scope, fixed price" data-zh="固定範圍，固定價格">Fixed scope, fixed price</h2></div>
 <div class="price-grid">
 <div class="price-main">
@@ -296,7 +375,7 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 </div></div></section>
 
 <section id="faq"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="05 — FAQ" data-zh="05 — 常見問題">05 — FAQ</span>
+<div class="sec-head"><span class="mono" data-en="08 — FAQ" data-zh="08 — 常見問題">08 — FAQ</span>
 <h2 data-en="Questions, answered plainly" data-zh="問題，直接回答">Questions, answered plainly</h2></div>
 <details><summary data-en="Do you need our passwords or admin access?" data-zh="需要我們的密碼或管理員權限嗎？">Do you need our passwords or admin access?</summary>
 <p data-en="No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens." data-zh="不需要。你操作畫面，我們一起看設定。我們絕不索取密碼、私鑰或 token。">No. You control the screen in one guided session; we read settings together. We never ask for passwords, private keys, or tokens.</p></details>
@@ -311,17 +390,17 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 </div></section>
 
 <section id="studio"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="06 — Studio" data-zh="06 — 工作室">06 — Studio</span>
+<div class="sec-head"><span class="mono" data-en="09 — Studio" data-zh="09 — 工作室">09 — Studio</span>
 <h2 data-en="A small studio, deliberately" data-zh="小工作室，是刻意的">A small studio, deliberately</h2></div>
 <div class="cols"><div class="left">
-<p data-en="lwbro studio is an independent creative technology studio based in Taichung, Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves." data-zh="lwbro studio 是以台灣為據點、服務全球的獨立創意科技工作室。企業方案與消費者 App 是兩條分開的線，各自得到應有的專注。">lwbro studio is an independent creative technology studio based in Taichung, Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves.</p>
+<p data-en="lwbro studio is an independent creative technology studio based in Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves." data-zh="lwbro studio 是以台灣為據點、服務全球的獨立創意科技工作室。企業方案與消費者 App 是兩條分開的線，各自得到應有的專注。">lwbro studio is an independent creative technology studio based in Taiwan, working worldwide. Enterprise solutions and consumer apps are built as two separate lines, so each gets the attention it deserves.</p>
 </div><div class="right">
 <p data-en="Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust." data-zh="半導體研究與專案管理背景；現在把同樣的嚴謹，用在企業能信任的 AI 系統上。">Background in semiconductor research and project management; now applying that rigour to AI systems companies can trust.</p>
 </div></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
-<div class="sec-head"><span class="mono" data-en="07 — Contact" data-zh="07 — 聯絡">07 — Contact</span>
+<div class="sec-head"><span class="mono" data-en="10 — Contact" data-zh="10 — 聯絡">10 — Contact</span>
 <h2 data-en="Start with a short conversation" data-zh="從一次簡短對話開始">Start with a short conversation</h2></div>
 <div class="cols"><div class="left">
 <p data-en="Tell us which AI tools your teams use today. We will reply with whether the checkup fits, and what the seven days would look like for you." data-zh="告訴我們你的團隊現在用哪些 AI 工具。我們會回覆健檢是否適合，以及這七天對你會是什麼樣子。">Tell us which AI tools your teams use today. We will reply with whether the checkup fits, and what the seven days would look like for you.</p>
@@ -337,10 +416,10 @@ footer .cols p{color:rgba(245,241,232,.68)}footer a:hover{color:#E0A583}footer .
 <p style="margin-top:16px" data-en="Enterprise Solutions — AI systems companies can trust, built with intention." data-zh="企業方案 — 打造企業能信任的 AI 系統，有意圖地完成。">Enterprise Solutions — AI systems companies can trust, built with intention.</p></div>
 <div class="right">
 <p><a href="#checkup" data-en="AI Checkup →" data-zh="AI 健檢 →">AI Checkup →</a></p>
-<p style="margin-top:10px"><a href="https://apps.lwbro.studio/" data-en="Consumer Apps ↗" data-zh="消費者 App ↗">Consumer Apps ↗</a></p>
-<p style="margin-top:10px">lwbro studio · Taichung, Taiwan · hello@lwbro.studio</p>
+<p style="margin-top:10px"><a href="https://lwbroo.github.io/" data-en="Consumer Apps ↗" data-zh="消費者 App ↗">Consumer Apps ↗</a></p>
+<p style="margin-top:10px">lwbro studio · Taiwan · hello@lwbro.studio</p>
 </div></div>
-<div class="foot-bottom"><span>© lwbro studio</span><span data-en="Taichung, Taiwan → Worldwide" data-zh="台灣 → 全球">Taichung, Taiwan → Worldwide</span></div>
+<div class="foot-bottom"><span>© lwbro studio</span><span data-en="Taiwan → Worldwide" data-zh="台灣 → 全球">Taiwan → Worldwide</span></div>
 </div></footer>
 <script>
 function setLang(l){document.documentElement.lang=(l==='zh')?'zh-Hant':'en';
